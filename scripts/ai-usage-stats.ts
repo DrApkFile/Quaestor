@@ -11,7 +11,9 @@ const failures: string[] = [];
 const transactions = new Map<string, string[]>();
 const visit = (value: unknown, file: string, path = '') => {
   if (Array.isArray(value)) {
-    value.forEach((item: unknown, index) => visit(item, file, `${path}[${String(index)}]`));
+    value.forEach((item: unknown, index) => {
+      visit(item, file, `${path}[${String(index)}]`);
+    });
   } else if (typeof value === 'object' && value !== null) {
     const record = value as Record<string, unknown>;
     for (const [key, item] of Object.entries(record)) {
@@ -43,10 +45,12 @@ for (const file of evidenceFiles.filter((file) => /\.(json|txt)$/.test(file))) {
   } else if (/exit=[1-9]|Result: FAILED|FAIL(?:ED)?[: \n]|Error:|ERR_PNPM/.test(body)) failures.push(file);
 }
 const milestones = new Set<string>();
-for (const match of read('docs/MILESTONES.md').matchAll(/^## (M\d+[a-z]?) /gm)) milestones.add(match[1]!);
+for (const match of read('docs/MILESTONES.md').matchAll(/^## (M\d+[a-z]?) /gm)) {
+  if (match[1]) milestones.add(match[1]);
+}
 for (const file of evidenceFiles) {
   const match = /^evidence\/(m\d+[a-z])-/.exec(file);
-  if (match) milestones.add('M' + match[1]!.slice(1));
+  if (match?.[1]) milestones.add('M' + match[1].slice(1));
 }
 const checks = read('evidence/m13-checks.txt');
 const typescriptTests = [...checks.matchAll(/Tests\s+(\d+) passed/g)].map((match) => Number(match[1]));
