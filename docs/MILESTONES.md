@@ -178,3 +178,13 @@ Builder brief: [M13](briefs/M13.md). No contract source changes, redeployment, v
 - [x] Claims, README/JUDGES links and deployed routes checked; gate passes.
 - [x] Fresh temporary clone of pushed repository: frozen install, gate and web build captured (db37f86; evidence/m13-clean-clone.txt).
 - [x] Handoff with project-page values written; final delivery is its commit’s pre-push pull, push and stop.
+
+## M14 — Evidence-linked AI-native build account (documentation only)
+
+Builder brief: [M14](briefs/M14.md). Product, contract and deployment changes are excluded; the requested statistics script and evidence dispatcher are reporting-only exceptions.
+- [x] Preserve the full builder message before work in a separate commit.
+- [x] Read AGENTS, AI_USAGE, M13 handoff, every saved brief and AI log.
+- [x] Rewrite AI_USAGE with linked workflow, corrections, mistakes, human decisions and limits.
+- [x] Compile a review index, marking missing explicit verdicts rather than inferring chat content.
+- [x] Add reproducible frozen-M13 statistics and README summary with claims mapping.
+- [x] Full gate including claims and final handoff complete; final delivery is its commit, push and stop.

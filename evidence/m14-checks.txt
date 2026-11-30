@@ -1,0 +1,237 @@
+Command: pnpm evidence --m14-ai-usage-stats --checks
+Starting commit: 97c43c7da264b2f0c7a86f7267d5e5afef003446
+Working tree: M14 documentation and reporting changes
+
+$ pnpm gate
+
+> quaestor@ gate /home/kingghidorah/Documents/projects/bounties/quaestor
+> pnpm bytecode:check && pnpm claims:check && pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm -C contracts test
+
+
+> quaestor@ bytecode:check /home/kingghidorah/Documents/projects/bounties/quaestor
+> pnpm -C packages/chain exec tsx ../../scripts/m11-bytecode.ts --check
+
+T-M11 Books: stage1 = stage2 = source = deployed runtime (CBOR removed)
+T-M11 BlobBoard: stage1 = stage2 = source = deployed runtime (CBOR removed)
+
+> quaestor@ claims:check /home/kingghidorah/Documents/projects/bounties/quaestor
+> pnpm -C packages/chain exec tsx ../../scripts/claims.ts
+
+T-CLAIMS PASSED: every README section maps to PROVEN claims, existing evidence/code/tests and observed hashes.
+
+> quaestor@ format:check /home/kingghidorah/Documents/projects/bounties/quaestor
+> prettier --check "**/*.{ts,tsx}"
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> quaestor@ typecheck /home/kingghidorah/Documents/projects/bounties/quaestor
+> pnpm -r --if-present typecheck
+
+Scope: 6 of 7 workspace projects
+
+> @quaestor/core@0.0.0 typecheck /home/kingghidorah/Documents/projects/bounties/quaestor/packages/core
+> tsc --noEmit
+
+
+> @quaestor/scripts@ typecheck /home/kingghidorah/Documents/projects/bounties/quaestor/scripts
+> tsc --noEmit
+
+
+> @quaestor/evm-window@0.0.0 typecheck /home/kingghidorah/Documents/projects/bounties/quaestor/tools/evm-window
+> tsc --noEmit
+
+
+> @quaestor/chain@0.0.0 typecheck /home/kingghidorah/Documents/projects/bounties/quaestor/packages/chain
+> tsc --noEmit
+
+
+> @quaestor/web@0.0.0 typecheck /home/kingghidorah/Documents/projects/bounties/quaestor/apps/web
+> tsc --noEmit
+
+
+> quaestor@ lint /home/kingghidorah/Documents/projects/bounties/quaestor
+> pnpm -r --workspace-concurrency=1 --if-present lint
+
+Scope: 6 of 7 workspace projects
+
+> @quaestor/core@0.0.0 lint /home/kingghidorah/Documents/projects/bounties/quaestor/packages/core
+> eslint src test
+
+
+> @quaestor/scripts@ lint /home/kingghidorah/Documents/projects/bounties/quaestor/scripts
+> eslint *.ts
+
+
+> @quaestor/evm-window@0.0.0 lint /home/kingghidorah/Documents/projects/bounties/quaestor/tools/evm-window
+> eslint scripts
+
+
+> @quaestor/chain@0.0.0 lint /home/kingghidorah/Documents/projects/bounties/quaestor/packages/chain
+> eslint src scripts test
+
+
+> @quaestor/web@0.0.0 lint /home/kingghidorah/Documents/projects/bounties/quaestor/apps/web
+> eslint server src test e2e vite.config.ts playwright.config.ts playwright.cover.config.ts playwright.m9.config.ts vitest.config.ts ../../api
+
+
+> quaestor@ test /home/kingghidorah/Documents/projects/bounties/quaestor
+> pnpm -r --if-present test
+
+Scope: 6 of 7 workspace projects
+
+> @quaestor/contracts@ test /home/kingghidorah/Documents/projects/bounties/quaestor/contracts
+> forge test
+
+No files changed, compilation skipped
+
+Ran 4 tests for test/BlobBoard.t.sol:BlobBoardTest
+[PASS] testAcceptsBoundaryAndAnyPosterWithoutStorage() (gas: 667261)
+[PASS] testPostedHashIsUntrustedMetadata() (gas: 36146)
+[PASS] testRejectsEmptyData() (gas: 30134)
+[PASS] testRejectsMoreThan24576Bytes() (gas: 201260)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 128.15ms (2.30ms CPU time)
+
+Ran 1 test for test/M12Hedged.t.sol:M12HedgedTest
+[PASS] testM12BothLiveHedgedSignaturesBindTheExactBooksDigestAndLockThePeriod() (gas: 1602027)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 129.23ms (84.05ms CPU time)
+
+Ran 17 tests for test/Books.t.sol:BooksTest
+[PASS] testBadSignatureRefusedAndPeriodRemainsOpen() (gas: 78138)
+[PASS] testCloseBindsExactDomainAndLocksEntries() (gas: 382154)
+[PASS] testCloseRejectsMisstatedCountOrLastHash() (gas: 179696)
+[PASS] testDuplicateBookRefused() (gas: 44683)
+[PASS] testGrantAfterCloseAllowedButCannotBeOverwritten() (gas: 208492)
+[PASS] testOpeningHashIsRequiredAndAnchoredAtRegistration() (gas: 51870)
+[PASS] testQ1UnauthorizedCallsPreserveState() (gas: 229700)
+[PASS] testQ2MaximumIndexPanicsAndRollsBack() (gas: 136261)
+[PASS] testQ3MissingKeyPrecompileFailsClosed() (gas: 61167)
+[PASS] testQ3MissingVerifyPrecompileFailsClosed() (gas: 77504)
+[PASS] testQ3WrongLengthKeyFailsClosed() (gas: 282248)
+[PASS] testQ4SameSaltCannotTakeAnotherOwnersBook() (gas: 370444)
+[PASS] testRegistrationRequiresProvenAlgorithmOne() (gas: 345042)
+[PASS] testRejectsOutOfOrderAndBrokenPreviousHash() (gas: 178342)
+[PASS] testRejectsWrongOwner() (gas: 90976)
+[PASS] testS2_3OneBooksGrowthCannotWriteAnotherBook() (gas: 1963410)
+[PASS] testS2_4TruncatedAndEmptySignaturesRevertBadSignatureAndPreserveOpenPeriod() (gas: 422522)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 134.63ms (19.87ms CPU time)
+
+Ran 3 test suites in 138.17ms (392.02ms CPU time): 22 tests passed, 0 failed, 0 skipped (22 total tests)
+
+> @quaestor/core@0.0.0 test /home/kingghidorah/Documents/projects/bounties/quaestor/packages/core
+> vitest run --maxWorkers=1 --minWorkers=1
+
+
+ RUN  v2.1.9 /home/kingghidorah/Documents/projects/bounties/quaestor/packages/core
+
+ ✓ test/verdict.test.ts (5 tests) 9182ms
+   ✓ T-VERDICT ceiling reaches every entry verdict and reason in precedence order 593ms
+   ✓ T-VERDICT root history retains an old insertion root beyond the last 100 roots 8375ms
+ ✓ test/books.test.ts (6 tests) 1035ms
+   ✓ T-SEAL auditor opens only its granted demo-scale period and outsiders are refused 454ms
+ ✓ test/legacy.test.ts (2 tests) 430ms
+   ✓ T-LEGACY mismatched decrypted plaintext hash and non-owner mapping signature are TAMPERED 370ms
+ ✓ test/signing.test.ts (2 tests) 359ms
+ ✓ test/holdingsSelection.test.ts (1 test) 12ms
+
+ Test Files  5 passed (5)
+      Tests  16 passed (16)
+   Start at  22:53:11
+   Duration  35.28s (transform 1.04s, setup 0ms, collect 21.34s, tests 11.02s, environment 3ms, prepare 1.23s)
+
+
+> @quaestor/chain@0.0.0 test /home/kingghidorah/Documents/projects/bounties/quaestor/packages/chain
+> vitest run --maxWorkers=1 --minWorkers=1
+
+
+ RUN  v2.1.9 /home/kingghidorah/Documents/projects/bounties/quaestor/packages/chain
+
+ ✓ test/tickets.test.ts (8 tests) 2773ms
+ ✓ test/executor.test.ts (7 tests) 84ms
+ ✓ test/tree.test.ts (4 tests) 2830ms
+   ✓ T-TREE pages every deployment block and checks only the root at the pinned height 1983ms
+   ✓ T-TREE full history includes the intermediate root of both ordered Transferred insertions 823ms
+ ✓ test/kemRegistry.test.ts (5 tests) 56ms
+ ✓ test/native.test.ts (4 tests) 22ms
+ ✓ test/gateway.test.ts (3 tests) 124ms
+ ✓ test/memoBoard.test.ts (2 tests) 274ms
+ ✓ test/blobs.test.ts (3 tests) 35ms
+ ✓ test/pool.test.ts (2 tests) 26ms
+ ✓ test/claims.test.ts (1 test) 21ms
+ ✓ test/fusd.test.ts (1 test) 26ms
+ ✓ test/prover.test.ts (1 test) 3953ms
+   ✓ T-PROVER verifies a real offline single-threaded shield proof against the self-hosted checking key 3951ms
+ ✓ test/m2Pay.test.ts (1 test) 24ms
+ ✓ test/imageReports.test.ts (1 test) 45ms
+ ✓ test/config.test.ts (1 test) 14ms
+
+ Test Files  15 passed (15)
+      Tests  44 passed (44)
+   Start at  22:53:47
+   Duration  45.33s (transform 1.35s, setup 0ms, collect 27.51s, tests 10.31s, environment 8ms, prepare 2.61s)
+
+
+> @quaestor/web@0.0.0 test /home/kingghidorah/Documents/projects/bounties/quaestor/apps/web
+> vitest run --config vitest.config.ts
+
+
+ RUN  v2.1.9 /home/kingghidorah/Documents/projects/bounties/quaestor/apps/web
+
+ ✓ test/automaticWindow.test.ts (5 tests) 27ms
+ ✓ test/privateJournal.test.ts (1 test) 30ms
+ ✓ test/activation.test.ts (2 tests) 15ms
+ ✓ test/requests.test.ts (3 tests) 13ms
+ ✓ test/vault.test.ts (1 test) 11357ms
+   ✓ T-VAULT wrong passphrase fails and an encrypted backup restores the same account addresses 11355ms
+ ✓ test/relayPath.test.ts (1 test) 20ms
+ ✓ test/m10Funding.test.ts (3 tests) 20ms
+ ✓ test/presentation.test.ts (3 tests) 12ms
+ ✓ test/m10Attempt.test.ts (2 tests) 14ms
+ ✓ test/closeSignature.test.ts (1 test) 238ms
+ ✓ test/relay.test.ts (1 test) 18ms
+
+ Test Files  11 passed (11)
+      Tests  23 passed (23)
+   Start at  22:54:33
+   Duration  25.19s (transform 899ms, setup 0ms, collect 8.05s, tests 11.77s, environment 6ms, prepare 1.83s)
+
+
+> @quaestor/contracts@ test /home/kingghidorah/Documents/projects/bounties/quaestor/contracts
+> forge test
+
+No files changed, compilation skipped
+
+Ran 4 tests for test/BlobBoard.t.sol:BlobBoardTest
+[PASS] testAcceptsBoundaryAndAnyPosterWithoutStorage() (gas: 667261)
+[PASS] testPostedHashIsUntrustedMetadata() (gas: 36146)
+[PASS] testRejectsEmptyData() (gas: 30134)
+[PASS] testRejectsMoreThan24576Bytes() (gas: 201260)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.08ms (2.18ms CPU time)
+
+Ran 17 tests for test/Books.t.sol:BooksTest
+[PASS] testBadSignatureRefusedAndPeriodRemainsOpen() (gas: 78138)
+[PASS] testCloseBindsExactDomainAndLocksEntries() (gas: 382154)
+[PASS] testCloseRejectsMisstatedCountOrLastHash() (gas: 179696)
+[PASS] testDuplicateBookRefused() (gas: 44683)
+[PASS] testGrantAfterCloseAllowedButCannotBeOverwritten() (gas: 208492)
+[PASS] testOpeningHashIsRequiredAndAnchoredAtRegistration() (gas: 51870)
+[PASS] testQ1UnauthorizedCallsPreserveState() (gas: 229700)
+[PASS] testQ2MaximumIndexPanicsAndRollsBack() (gas: 136261)
+[PASS] testQ3MissingKeyPrecompileFailsClosed() (gas: 61167)
+[PASS] testQ3MissingVerifyPrecompileFailsClosed() (gas: 77504)
+[PASS] testQ3WrongLengthKeyFailsClosed() (gas: 282248)
+[PASS] testQ4SameSaltCannotTakeAnotherOwnersBook() (gas: 370444)
+[PASS] testRegistrationRequiresProvenAlgorithmOne() (gas: 345042)
+[PASS] testRejectsOutOfOrderAndBrokenPreviousHash() (gas: 178342)
+[PASS] testRejectsWrongOwner() (gas: 90976)
+[PASS] testS2_3OneBooksGrowthCannotWriteAnotherBook() (gas: 1963410)
+[PASS] testS2_4TruncatedAndEmptySignaturesRevertBadSignatureAndPreserveOpenPeriod() (gas: 422522)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 7.09ms (12.28ms CPU time)
+
+Ran 1 test for test/M12Hedged.t.sol:M12HedgedTest
+[PASS] testM12BothLiveHedgedSignaturesBindTheExactBooksDigestAndLockThePeriod() (gas: 1602027)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 15.74ms (15.38ms CPU time)
+
+Ran 3 test suites in 25.57ms (24.92ms CPU time): 22 tests passed, 0 failed, 0 skipped (22 total tests)
+
+exit=0

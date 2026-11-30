@@ -316,6 +316,32 @@
       ]
     },
     {
+      "heading": "Built with AI",
+      "textSha256": "635eee1b40822da0a380de6fac872aa930de52a3e61a3b358ed1f702e0c31b57",
+      "claims": [
+        "C14"
+      ],
+      "evidence": [
+        "AI_USAGE.md",
+        "docs/reviews/INDEX.md",
+        "docs/briefs/M14.md",
+        "evidence/m14-ai-usage-stats.json"
+      ],
+      "code": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "briefing/PRD.md",
+        "scripts/ai-usage-stats.ts",
+        "scripts/checkClaims.ts"
+      ],
+      "tests": [
+        {
+          "path": "packages/chain/test/claims.test.ts",
+          "name": "T-CLAIMS refuses unproven, unmapped, drifted, missing and unobserved submission claims"
+        }
+      ]
+    },
+    {
       "heading": "Credits and licence",
       "textSha256": "8e76715998d4d9668599ae01a5cee23d667d61642fe3dbb7476668029e83ba26",
       "claims": [

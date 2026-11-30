@@ -125,6 +125,10 @@ Network: `qorechain-diana`, EVM **9800**. QOR here has no value. Current fiction
 
 QCAI two-stage audit: Books 65 → 75, BlobBoard 85 → 95, every finding answered with a test, no logic change needed: [docs/AUDIT.md](docs/AUDIT.md).
 
+## Built with AI
+
+Claude planned and reviewed; Codex implemented, tested and recorded live evidence; the builder chose the product, approved milestones and supplied manual funding and QCAI audit exports. [AI_USAGE.md](AI_USAGE.md) documents the workflow, measured repository statistics, review corrections, generated work and human decisions, with linked records and explicit limits. AI is used in the build workflow; the product itself has no AI features ([PRD](briefing/PRD.md)).
+
 ## Credits and licence
 
 Gloam's open-source pool, SDK, circuits and final ceremony keys: **MIT**, vendored unmodified. We deploy our own instance; **not affiliated with Gloam**. See [NOTICE](NOTICE). QoreChain Association: QoreSeal, QoreSign, SDK, EVM/pqc kits and the create-qorechain-dapp Foundry helper (**Apache-2.0**). Muuve style adapted from the builder's earlier project, documented in the [style study](docs/design/muuve-style.md); no third-party logos appear on the original cover. Inter Tight: **SIL OFL 1.1**; Lucide: **ISC with Feather MIT notices**, retained in [public assets](apps/web/public/).

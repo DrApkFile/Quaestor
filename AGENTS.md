@@ -41,6 +41,9 @@ TypeScript strict, no `any`, zod at boundaries, external data parsed as `unknown
 - M4 opening balances are disclosed demo data because their plaintext hashes are guessable.
 - A Vercel pass-through may relay only allowlisted public queries/signed transactions after S08 establishes CORS need. It never receives keys or logs bodies.
 
+## Human-only checkpoints (made explicit in M14)
+The builder owns product decisions and milestone approval, supplies account funding, claims the faucet manually, and runs/exports QCAI dashboard audits. Scripts may broadcast authorized transfers of already-funded test coins. Never automate the faucet or replace a required builder go-ahead with elapsed time. Original checkpoints: docs/briefs/M10b.md and docs/briefs/M10b-retry.md; audit ownership: docs/briefs/M11.md and docs/briefs/M13.md.
+
 ## Scope
 New ideas → ROADMAP.md. Anything not built is listed as not built.
 
