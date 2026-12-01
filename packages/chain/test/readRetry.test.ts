@@ -18,6 +18,7 @@ describe('bounded read retries', () => {
   it('A12 non-transient RPC and HTTP errors fail immediately', async () => {
     for (const error of [
       Object.assign(new Error('execution reverted'), { code: -32000 }),
+      Object.assign(new Error('failed to fetch header'), { code: -32602 }),
       Object.assign(new Error('bad request'), { status: 400 }),
       new Error('invalid proof'),
     ]) {

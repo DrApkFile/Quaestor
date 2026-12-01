@@ -30,6 +30,8 @@ export function transientReadError(error: unknown): boolean {
       typeof value.message === 'string' &&
       /failed to fetch header|failed to get receipts|tx not found|failed to get rpc block/i.test(value.message)
     );
+  if (typeof value.code === 'number')
+    return value.cause !== undefined && value.cause !== error && transientReadError(value.cause);
   if (typeof value.status === 'number') return [429, 502, 503, 504].includes(value.status);
   if (value.name === 'AbortError') return false;
   if (
