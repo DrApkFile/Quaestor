@@ -8,7 +8,7 @@ const filming = process.argv.includes('--live');
 const rounds = filming ? 360 : 90;
 const output = filming ? '.accounts/v1b-network-live.json' : 'evidence/v1b-network.json';
 const origin = 'https://use-quaestor.vercel.app';
-const report = { command: 'pnpm evidence --v1b-network', startedAt: new Date().toISOString(), durationSeconds: 900, intervalSeconds: 10, samples: [], errors: 0, requests: 0, errorRate: 0, complete: false };
+const report = { command: filming ? 'pnpm evidence --v1b-network-live' : 'pnpm evidence --v1b-network', startedAt: new Date().toISOString(), durationSeconds: rounds * 10, intervalSeconds: 10, samples: [], errors: 0, requests: 0, errorRate: 0, complete: false };
 async function probe(name, url, body) {
   const started = Date.now();
   try {

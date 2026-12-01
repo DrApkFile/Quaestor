@@ -9,6 +9,9 @@ await page.getByLabel('Passphrase',{exact:true}).fill(password);
 await page.getByRole('button',{name:'Unlock saved account',exact:true}).click();
 await page.getByRole('heading',{name:'Activate your account',exact:true}).waitFor({timeout:180000});
 await page.getByRole('heading',{name:'Activate your account',exact:true}).scrollIntoViewIfNeeded();
+await page.waitForFunction(()=>!!window.quaestorM6,{}, {timeout:180000});
+const address=await page.evaluate(()=>window.quaestorM6.snapshot().address);
+if(address!=='qor1gumuhsxa3r3t9f6e5pxc4dz5nqujtrfpaq0w4f')throw new Error('PAYER_ADDRESS_MISMATCH');
 const attempt=process.argv[2]??'1';
 const scene='v1b-activation-'+attempt;
 try {

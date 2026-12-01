@@ -1,4 +1,4 @@
-import { sourceTime } from './v1b-time.mjs';
+import { sourceTime, tailFor } from './v1b-time.mjs';
 import { chromium } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync,readFileSync,writeFileSync,renameSync,existsSync } from 'node:fs';
@@ -17,7 +17,7 @@ for(const [id,start,duration] of schedule) {
   for(const scene of source.scenes){
    const folder=`video/capture/frames/${scene}`;
    const timing=JSON.parse(readFileSync(folder+'/timing.json'));
-   timing.frames.forEach((frame,i)=>{files.push(`file '${process.cwd()}/${folder}/${frame.file}'\nduration ${Math.max(.001,(sourceTime(timing.frames[i+1]?.timestamp??timing.duration,source.duration,duration)-sourceTime(frame.timestamp,source.duration,duration)+(i===0?sourceTime(frame.timestamp,source.duration,duration):0)))}`);});
+   timing.frames.forEach((frame,i)=>{files.push(`file '${process.cwd()}/${folder}/${frame.file}'\nduration ${Math.max(.001,(sourceTime(timing.frames[i+1]?.timestamp??timing.duration,source.duration,duration,tailFor(id))-sourceTime(frame.timestamp,source.duration,duration,tailFor(id))+(i===0?sourceTime(frame.timestamp,source.duration,duration,tailFor(id)):0)))}`);});
   }
   files.push(files.at(-1).split('\n')[0]);
   const list=`video/out/${id}-frames.txt`;writeFileSync(list,files.join('\n'));
@@ -36,7 +36,7 @@ run('ffmpeg',['-y','-f','concat','-safe','0','-i','video/out/scenes.txt','-c','c
 renameSync('video/out/joined.tmp.mp4','video/out/joined.mp4');
 run('ffmpeg',['-y','-f','lavfi','-i','sine=frequency=1200:duration=0.045:sample_rate=48000','-af','afade=t=out:st=0:d=0.045,volume=0.25','video/assets/click.wav']);
 const clicks=JSON.parse(readFileSync('video/capture/clicks.json'));
-const times=schedule.flatMap(([id,start,duration])=>(manifest[id]?.status==='CAPTURED'?clicks.filter(c=>manifest[id].scenes.includes(c.scene)).map(c=>start+sourceTime(c.timestamp,manifest[id].duration,duration)):[]));
+const times=schedule.flatMap(([id,start,duration])=>(manifest[id]?.status==='CAPTURED'?clicks.filter(c=>manifest[id].scenes.includes(c.scene)).map(c=>start+sourceTime(c.timestamp,manifest[id].duration,duration,tailFor(id))):[]));
 const args=['-y','-i','video/out/joined.mp4','-stream_loop','-1','-i','assets/music.mp3'];
 const filters=['[1:a]volume=0.1,afade=t=in:st=0:d=2,afade=t=out:st=137:d=3[bed]'];
 if(times.length){args.push('-i','video/assets/click.wav');filters.push(`[2:a]asplit=${times.length}${times.map((_,i)=>`[c${i}]`).join('')}`);times.forEach((t,i)=>filters.push(`[c${i}]adelay=${Math.round(t*1000)}|${Math.round(t*1000)}[d${i}]`));}

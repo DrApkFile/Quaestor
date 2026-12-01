@@ -1,0 +1,21 @@
+import { chromium } from '@playwright/test';
+import { mkdirSync,readFileSync } from 'node:fs';
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:390,height:844}});
+const book=JSON.parse(readFileSync('apps/web/public/m7-demo.json')).honest;
+await page.route('https://evm-testnet.qore.host/**',async route=>{
+ const body=route.request().postDataJSON();
+ if(body.method==='eth_blockNumber')await route.fulfill({contentType:'application/json',body:JSON.stringify({jsonrpc:'2.0',id:body.id,error:{code:-32000,message:'failed to fetch header by number (latest)'}})});
+ else await route.continue();
+});
+await page.goto('https://use-quaestor.vercel.app/app?view=public&book='+book);
+await page.getByRole('button',{name:'Check chain',exact:true}).click();
+await page.getByText('QoreChain testnet is slow to respond, retrying…',{exact:true}).waitFor({timeout:30000});
+mkdirSync('video/out/diagnostics',{recursive:true});
+await page.screenshot({path:'video/out/diagnostics/390-retrying.png'});
+if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))throw new Error('MOBILE_OVERFLOW');
+await page.getByText('The chain could not be reached. Check your connection and retry.',{exact:false}).waitFor({timeout:30000});
+await page.getByRole('button',{name:'Retry check',exact:true}).waitFor();
+await page.screenshot({path:'video/out/diagnostics/390-unavailable.png'});
+console.log('MOBILE_RETRY_LAYOUT_PASSED: 390px, injected diagnostic read failures, retry line and final Retry check, no horizontal overflow. Not final footage.');
+await browser.close();
