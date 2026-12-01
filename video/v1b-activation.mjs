@@ -1,0 +1,34 @@
+import { chromium } from '@playwright/test';
+import { readFileSync,writeFileSync } from 'node:fs';
+import { record } from './capture.mjs';
+const browser=await chromium.connectOverCDP('http://localhost:9322');
+const page=browser.contexts()[0].pages()[0];
+await page.goto('https://use-quaestor.vercel.app/app?view=account');
+const {password}=JSON.parse(readFileSync('.accounts/v1/session.json'));
+await page.getByLabel('Passphrase',{exact:true}).fill(password);
+await page.getByRole('button',{name:'Unlock saved account',exact:true}).click();
+await page.getByRole('heading',{name:'Activate your account',exact:true}).waitFor({timeout:180000});
+await page.getByRole('heading',{name:'Activate your account',exact:true}).scrollIntoViewIfNeeded();
+const attempt=process.argv[2]??'1';
+const scene='v1b-activation-'+attempt;
+try {
+ await record(page,scene,async({click,hold})=>{
+  const action=page.getByRole('button',{name:/^(Activate quantum-safe account|Retry activation)$/});
+  await click(action);
+  for(let i=0;i<240;i++) {
+   const modal=page.getByRole('dialog',{name:'Open a transaction window',exact:true});
+   if(await modal.isVisible())await click(modal.getByRole('button',{name:'Open window and continue',exact:true}));
+   const ready=page.getByRole('heading',{name:'Ready for private payments',exact:true});
+   if(await ready.isVisible()) {await hold(1500);const details=page.locator('.grid section').filter({has:ready}).locator('summary').filter({hasText:/^Details$/});await click(details);await hold(3500);return;}
+   if(await page.getByRole('button',{name:'Retry activation',exact:true}).isEnabled().catch(()=>false))throw new Error('ACTIVATION_RETRY_FAILED');
+   await hold(1000);
+  }
+  throw new Error('ACTIVATION_TIMEOUT');
+ });
+ const manifest=JSON.parse(readFileSync('video/capture/v1b-manifest.json'));
+ const timing=JSON.parse(readFileSync(`video/capture/frames/${scene}/timing.json`));
+ manifest.activation={status:'CAPTURED',scenes:[scene],duration:timing.duration,requiresOriginalRegistrationJoin:true};
+ writeFileSync('video/capture/v1b-manifest.json',JSON.stringify(manifest,null,2));
+ console.log('ACTIVATION_READY');
+} catch(error){console.error(String(error));process.exitCode=1;}
+process.exit();

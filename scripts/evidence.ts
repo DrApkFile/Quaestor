@@ -1,4 +1,8 @@
-if (process.argv[2] === '--v1-video') await import('../video/evidence.js');
+if (
+  ['--v1b-network', '--v1b-network-live', '--v1b-judge-path', '--v1b-video-secret-scan'].includes(process.argv[2] ?? '')
+)
+  await import('../video/v1b-evidence.js');
+else if (process.argv[2] === '--v1-video') await import('../video/evidence.js');
 else if (process.argv[2] === '--m14-ai-usage-stats') await import('./ai-usage-stats.js');
 else if (process.argv[2] === '--m13-clean-clone') await import('./m13-clean-clone.js');
 else if (process.argv[2] === '--m13-checks') await import('./m13-checks.js');

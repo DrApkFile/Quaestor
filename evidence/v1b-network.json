@@ -1,0 +1,3252 @@
+{
+  "command": "pnpm evidence --v1b-network",
+  "startedAt": "2026-12-01T19:08:10.620Z",
+  "durationSeconds": 900,
+  "intervalSeconds": 10,
+  "samples": [
+    {
+      "at": "2026-12-01T19:08:16.959Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 6086,
+          "block": "0xa96df6"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 5985
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 5978
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 5980
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 6197
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 6153
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:08:20.920Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 206,
+          "block": "0xa96df8"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 196
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 198
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 191
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 292
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 288
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:08:31.194Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 479,
+          "block": "0xa96dff"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 500
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 509
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 528
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 566
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 555
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:08:41.171Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 499,
+          "block": "0xa96e06"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 480
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 473
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 530
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 544
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:08:51.168Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 516,
+          "block": "0xa96e0d"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 474
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 477
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 538
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 534
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 543
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:09:01.386Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 519,
+          "block": "0xa96e14"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 495
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 499
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 615
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 759
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:09:11.184Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 513,
+          "block": "0xa96e1b"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 489
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 548
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 556
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 558
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:09:21.170Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 482,
+          "block": "0xa96e22"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 529
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 498
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 546
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 536
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 540
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:09:31.234Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 500,
+          "block": "0xa96e29"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 485
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 478
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 505
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 536
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 607
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:09:41.207Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 519,
+          "block": "0xa96e30"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 486
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 542
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 503
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 584
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 544
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:09:51.186Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 469,
+          "block": "0xa96e36"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 505
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 491
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 535
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 561
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:10:01.200Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 489,
+          "block": "0xa96e3d"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 522
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 552
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 546
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 571
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:10:11.163Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 492,
+          "block": "0xa96e44"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 464
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 492
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 538
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 534
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:10:21.187Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 515,
+          "block": "0xa96e4b"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 486
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 516
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 510
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 544
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 561
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:10:31.181Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 496,
+          "block": "0xa96e52"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 489
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 527
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 519
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 553
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:10:41.180Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 481,
+          "block": "0xa96e59"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 476
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 547
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 553
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:10:51.386Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 750,
+          "block": "0xa96e60"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 760
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 754
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 759
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 762
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 757
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:11:01.215Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 501,
+          "block": "0xa96e67"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 473
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 483
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 512
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 552
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 582
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:11:11.169Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 476,
+          "block": "0xa96e6e"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 495
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 517
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 544
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 535
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:11:21.186Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 464,
+          "block": "0xa96e75"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 505
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 465
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 518
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 528
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 559
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:11:31.162Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 497,
+          "block": "0xa96e7b"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 531
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 498
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 525
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 534
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:11:41.171Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 472,
+          "block": "0xa96e82"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 538
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 507
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 503
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 518
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 546
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:11:51.179Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 465,
+          "block": "0xa96e89"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 497
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 519
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 555
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 550
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:12:01.177Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 471,
+          "block": "0xa96e90"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 500
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 511
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 508
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 526
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 549
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:12:11.171Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 477,
+          "block": "0xa96e97"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 508
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 514
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 507
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 544
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:12:21.215Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 488,
+          "block": "0xa96e9e"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 508
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 546
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 528
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 587
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:12:31.389Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 578,
+          "block": "0xa96ea5"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 662
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 765
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 661
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 667
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 649
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:12:41.239Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 479,
+          "block": "0xa96eac"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 511
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 499
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 611
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 564
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:12:51.181Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 523,
+          "block": "0xa96eb3"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 460
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 497
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 545
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 551
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:13:01.173Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 497,
+          "block": "0xa96eb9"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 497
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 528
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 548
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 534
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:13:11.281Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 495,
+          "block": "0xa96ec0"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 513
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 537
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 540
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 658
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 637
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:13:26.206Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 5481,
+          "block": "0xa96eca"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 5538
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 5537
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 5493
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 563
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 5579
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:13:31.172Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 454,
+          "block": "0xa96ece"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 470
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 527
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 548
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 524
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:13:41.188Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 461,
+          "block": "0xa96ed4"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 504
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 498
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 553
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 565
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 560
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:13:51.180Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 502,
+          "block": "0xa96edb"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 498
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 512
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 512
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 545
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 556
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:14:01.199Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 490,
+          "block": "0xa96ee2"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 542
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 474
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 570
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 574
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 550
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:14:11.189Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 449,
+          "block": "0xa96ee9"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 469
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 499
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 477
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 566
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 531
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:14:21.168Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 536,
+          "block": "0xa96ef0"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 483
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 505
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 533
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 538
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:14:31.172Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 485,
+          "block": "0xa96ef7"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 477
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 511
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 548
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 533
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:14:41.164Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 491,
+          "block": "0xa96efd"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 541
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 480
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 492
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 542
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 540
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:14:51.230Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 468,
+          "block": "0xa96f04"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 508
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 608
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 500
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 546
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 539
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:15:01.187Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 486,
+          "block": "0xa96f0b"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 509
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 500
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 527
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 558
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 549
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:15:11.305Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 602,
+          "block": "0xa96f12"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 645
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 677
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 669
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 614
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 615
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:15:21.170Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 473,
+          "block": "0xa96f19"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 525
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 546
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 529
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 531
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 543
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:15:31.368Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 543,
+          "block": "0xa96f20"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 582
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 517
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 739
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 585
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 580
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:15:41.197Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 463,
+          "block": "0xa96f27"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 535
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 547
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 569
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:15:51.213Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 512,
+          "block": "0xa96f2e"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 525
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 523
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 523
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 559
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 586
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:16:01.205Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 529,
+          "block": "0xa96f35"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 507
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 582
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 550
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 546
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:16:11.197Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 510,
+          "block": "0xa96f3b"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 495
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 520
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 518
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 574
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 558
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:16:21.160Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 458,
+          "block": "0xa96f42"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 503
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 527
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 485
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 517
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 531
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:16:31.177Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 512,
+          "block": "0xa96f49"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 516
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 503
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 526
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 548
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:16:41.175Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 484,
+          "block": "0xa96f50"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 504
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 520
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 522
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 538
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 548
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:16:51.169Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 485,
+          "block": "0xa96f57"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 509
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 468
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 542
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 537
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:17:01.198Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 521,
+          "block": "0xa96f5e"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 468
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 488
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 554
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 574
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 550
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:17:11.185Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 487,
+          "block": "0xa96f65"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 492
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 484
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 561
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 535
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 550
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:17:21.267Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 503,
+          "block": "0xa96f6c"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 478
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 490
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 513
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 639
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:17:31.188Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 461,
+          "block": "0xa96f73"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 507
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 505
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 476
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 532
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 559
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:17:41.196Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 498,
+          "block": "0xa96f7a"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 532
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 529
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 569
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 564
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:17:51.176Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 465,
+          "block": "0xa96f81"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 492
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 508
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 542
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 536
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 549
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:18:01.223Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 465,
+          "block": "0xa96f87"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 538
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 600
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 543
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:18:11.206Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 496,
+          "block": "0xa96f8e"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 543
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 511
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 538
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 579
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:18:26.203Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 5481,
+          "block": "0xa96f98"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 5507
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 5516
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 5505
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 550
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 5575
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:18:31.180Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 469,
+          "block": "0xa96f9b"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 515
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 499
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 556
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 542
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:18:41.155Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 483,
+          "block": "0xa96fa2"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 499
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 486
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 512
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 526
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 527
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:18:51.190Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 542,
+          "block": "0xa96fa8"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 508
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 519
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 535
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 562
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:19:01.199Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 486,
+          "block": "0xa96faf"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 492
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 509
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 516
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 562
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 575
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:19:11.169Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 478,
+          "block": "0xa96fb6"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 526
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 540
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 544
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 541
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:19:21.182Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 516,
+          "block": "0xa96fbd"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 494
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 520
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 504
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 558
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 558
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:19:31.175Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 496,
+          "block": "0xa96fc4"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 546
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 490
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 514
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 542
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 548
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:19:41.179Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 492,
+          "block": "0xa96fcb"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 507
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 483
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 505
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 554
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 549
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:19:51.185Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 472,
+          "block": "0xa96fd2"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 527
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 506
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 481
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 528
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 555
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:20:01.195Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 479,
+          "block": "0xa96fd9"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 566
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 572
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 545
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 558
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 555
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:20:11.181Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 532,
+          "block": "0xa96fe0"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 518
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 544
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 547
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 554
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:20:21.185Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 490,
+          "block": "0xa96fe6"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 517
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 471
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 561
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 548
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:20:31.169Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 473,
+          "block": "0xa96fed"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 513
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 496
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 528
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 533
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 540
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:20:41.216Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 507,
+          "block": "0xa96ff4"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 535
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 540
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 578
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 555
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 577
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:20:51.370Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 473,
+          "block": "0xa96ffa"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 490
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 530
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 544
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 742
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:21:01.197Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 485,
+          "block": "0xa97001"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 517
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 571
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 558
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 559
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:21:11.178Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 462,
+          "block": "0xa97008"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 490
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 514
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 545
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 551
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:21:21.227Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 480,
+          "block": "0xa9700f"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 523
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 498
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 599
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 599
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:21:31.195Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 475,
+          "block": "0xa97016"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 488
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 510
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 497
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 534
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 566
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:21:41.175Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 466,
+          "block": "0xa9701c"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 490
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 511
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 541
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 548
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:21:51.176Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 477,
+          "block": "0xa97023"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 480
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 535
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 543
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 549
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:22:01.236Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 529,
+          "block": "0xa9702a"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 603
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 496
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 604
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 614
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 605
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:22:11.251Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 489,
+          "block": "0xa97031"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 513
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 521
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 544
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 563
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 626
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:22:21.190Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 492,
+          "block": "0xa97038"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 558
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 535
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 539
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 519
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 559
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:22:31.181Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 485,
+          "block": "0xa9703f"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 485
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 524
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 557
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 553
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:22:41.168Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 488,
+          "block": "0xa97046"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 501
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 515
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 502
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 523
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 540
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:22:51.176Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 506,
+          "block": "0xa9704d"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 498
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 530
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 483
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 552
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 537
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T19:23:01.206Z",
+      "results": [
+        {
+          "name": "eth_blockNumber",
+          "ok": true,
+          "milliseconds": 489,
+          "block": "0xa97054"
+        },
+        {
+          "name": "eth_getBlockByNumber",
+          "ok": true,
+          "milliseconds": 503
+        },
+        {
+          "name": "eth_getLogs",
+          "ok": true,
+          "milliseconds": 516
+        },
+        {
+          "name": "eth_call",
+          "ok": true,
+          "milliseconds": 533
+        },
+        {
+          "name": "relay-rest",
+          "ok": true,
+          "milliseconds": 582
+        },
+        {
+          "name": "relay-consensus",
+          "ok": true,
+          "milliseconds": 570
+        }
+      ]
+    }
+  ],
+  "errors": 0,
+  "requests": 540,
+  "errorRate": 0,
+  "complete": true
+}
