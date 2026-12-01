@@ -55,12 +55,13 @@ export async function retryRead<T>(
         return await read();
       } catch (error: unknown) {
         if (!transientReadError(error)) throw error;
-        if (attempt === delays.length) throw new Error('NETWORK_UNAVAILABLE', { cause: error });
+        const delay = delays[attempt];
+        if (delay === undefined) throw new Error('NETWORK_UNAVAILABLE', { cause: error });
         if (!retrying) {
           retrying = true;
           notify(1);
         }
-        await wait(delays[attempt]! + Math.floor(jitter() * 250));
+        await wait(delay + Math.floor(jitter() * 250));
       }
     }
   } finally {

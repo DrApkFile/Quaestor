@@ -9,5 +9,7 @@ const command =
     : mode === 'judge-path'
       ? ['node', 'video/v1b-judge.mjs']
       : ['.accounts/m8-ocr/bin/python', 'video/v1b-scan.py'];
-const result = spawnSync(command[0]!, command.slice(1), { cwd: root, stdio: 'inherit' });
+const [binary, ...args] = command;
+if (!binary) throw new Error('V1B_COMMAND_REQUIRED');
+const result = spawnSync(binary, args, { cwd: root, stdio: 'inherit' });
 if (result.status !== 0) throw new Error('V1B_EVIDENCE_FAILED');
