@@ -28,6 +28,8 @@ describe('bounded read retries', () => {
     }
     expect(transientReadError(Object.assign(new Error('busy'), { status: 503 }))).toBe(true);
     expect(transientReadError(new TypeError('Failed to fetch'))).toBe(true);
+    expect(transientReadError(new TypeError('Load failed'))).toBe(true);
+    expect(transientReadError(new Error('connect ECONNREFUSED'))).toBe(true);
   });
   it('A12 exhausted transient reads keep NETWORK_UNAVAILABLE', async () => {
     const read = vi.fn().mockRejectedValue(transient);

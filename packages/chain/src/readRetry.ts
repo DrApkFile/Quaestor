@@ -34,9 +34,10 @@ export function transientReadError(error: unknown): boolean {
     return value.cause !== undefined && value.cause !== error && transientReadError(value.cause);
   if (typeof value.status === 'number') return [429, 502, 503, 504].includes(value.status);
   if (value.name === 'AbortError') return false;
+  if (value.name === 'TimeoutError') return true;
   if (
     typeof value.message === 'string' &&
-    /failed to fetch|fetch failed|network error|networkerror|network request failed|ECONNRESET|ETIMEDOUT|ENOTFOUND/i.test(
+    /failed to fetch|fetch failed|network error|networkerror|network request failed|ECONNRESET|ECONNREFUSED|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH|load failed|network connection/i.test(
       value.message,
     )
   )
