@@ -1,3 +1,4 @@
+import { retryGet } from '../readRetry.js';
 import { buildRegisterKemKeyMessage, describeKemRegistryError, type SealKeyPair } from '@qorechain/qoreseal';
 import { fetchKemKey, fetchMlkemPublicKey } from '@qorechain/qoreseal/network';
 import { fetchPqKeyStatus } from '@qorechain/qoresign/network';
@@ -10,7 +11,7 @@ export function registryFetch(config: ChainConfig, block: bigint) {
     if (!url.startsWith(`${config.rest}/qorechain/pqc/v1/`)) throw new Error('REGISTRY_URL_INVALID');
     const headers = new Headers(init?.headers);
     headers.set('x-cosmos-block-height', block.toString());
-    const response = await fetch(url, { ...init, headers });
+    const response = await retryGet(url, { ...init, headers });
     const height = response.headers.get('x-cosmos-block-height');
     if (height !== null && height !== block.toString()) throw new Error('REGISTRY_HEIGHT_MISMATCH');
     return response;

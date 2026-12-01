@@ -1,3 +1,4 @@
+import { retryGet } from './readRetry.js';
 import { StargateClient } from '@cosmjs/stargate';
 import { EthNativeSigner, type UnifiedAccount } from '@qorechain/sdk';
 import { z } from 'zod';
@@ -15,7 +16,7 @@ export async function broadcastNative(
   messages: Parameters<EthNativeSigner['sign']>[0]['messages'],
   registry?: Registry,
 ) {
-  const response = await fetch(`${config.rest}/cosmos/auth/v1beta1/accounts/${account.cosmos}`);
+  const response = await retryGet(`${config.rest}/cosmos/auth/v1beta1/accounts/${account.cosmos}`);
   if (!response.ok) throw new Error('NETWORK_UNAVAILABLE');
   const body: unknown = await response.json();
   const parsed = accountSchema.safeParse(body);

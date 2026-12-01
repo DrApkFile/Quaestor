@@ -74,3 +74,5 @@ pnpm -C apps/web exec vite preview --host 127.0.0.1 --port 4173
 ```
 
 Then use the same paths on your local preview origin. Deployment details: [DEPLOY.md](docs/DEPLOY.md). Real writing/recovery evidence needs the builder’s ignored private fixtures; the public demo auditor needs only the published encrypted [backup](https://use-quaestor.vercel.app/demo-auditor.json) and passphrase above.
+
+If QoreChain testnet is busy, the app retries automatically; press Retry if a check still can't connect.

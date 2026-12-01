@@ -1,3 +1,4 @@
+import { retryGet } from './readRetry.js';
 import {
   buildRegisterPqcKeyMsg,
   fetchPqcStatus,
@@ -8,7 +9,7 @@ import {
 import type { ChainConfig } from './config.js';
 import { broadcastNative } from './native.js';
 export async function registerPqcKey(config: ChainConfig, account: UnifiedAccount) {
-  const read = () => fetchPqcStatus({ rest: config.rest, address: account.cosmos });
+  const read = () => fetchPqcStatus({ rest: config.rest, address: account.cosmos, fetch: retryGet });
   const status = await read();
   if (status.registered) {
     if (isRegisteredPqcKey(status, account.pqc.publicKey) !== true || status.possessionProven !== true) {

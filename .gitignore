@@ -19,3 +19,5 @@ contracts/lib/
 
 __pycache__/
 *.pyc
+
+/assets/music.mp3

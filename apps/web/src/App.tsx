@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { RetryNotice } from './RetryNotice.js';
 import { Guidance } from './Guidance.js';
 import { useEffect, useRef, useState } from 'react';
 import type { UnifiedAccount } from '@qorechain/sdk';
@@ -19,6 +20,7 @@ export function App() {
         </main>
       }
     >
+      <RetryNotice />
       <AppContent />
     </Suspense>
   );

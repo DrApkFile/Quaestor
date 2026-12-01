@@ -1,5 +1,11 @@
-import { createPublicClient, http, type PublicClient } from 'viem';
-import { deploymentSchema, dianaChain, type AuditConfig } from '@quaestor/chain/browser';
+import { createPublicClient, type PublicClient } from 'viem';
+import {
+  deploymentSchema,
+  dianaChain,
+  readRetryTransport,
+  installRelayReadRetry,
+  type AuditConfig,
+} from '@quaestor/chain/browser';
 import raw from '../../../config/m5.json';
 import { cachedVkey, type DownloadProgress } from './circuits.js';
 export const deployment = deploymentSchema.parse(raw);
@@ -9,9 +15,10 @@ export const browserChain = {
   rest: `${location.origin}/api/qore/rest`,
   consensusRpc: `${location.origin}/api/qore/rpc`,
 };
+installRelayReadRetry(location.origin);
 export const client: PublicClient = createPublicClient({
   chain: dianaChain,
-  transport: http(base.evmRpc, { retryCount: 0 }),
+  transport: readRetryTransport(base.evmRpc),
 });
 export const readerConfig = (progress: (value: DownloadProgress) => void): AuditConfig => ({
   client,

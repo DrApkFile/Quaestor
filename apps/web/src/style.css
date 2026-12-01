@@ -590,3 +590,5 @@ button:disabled {
   border-left: 1px solid var(--muted);
   margin-left: 10px;
 }
+
+.network-retry-notice { position: fixed; bottom: 16px; left: 5%; width: 90%; z-index: 100; background: #fbf6ef; color: #0d0d0c; padding: 12px; border: 1px solid #0d0d0c; }

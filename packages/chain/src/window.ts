@@ -1,3 +1,4 @@
+import { retryGet } from './readRetry.js';
 import { evmWindowStatus, type EvmWindow } from '@qorechain/evm';
 import { openEvmWindowMsg, type UnifiedAccount } from '@qorechain/sdk';
 import type { ChainConfig } from './config.js';
@@ -11,7 +12,7 @@ export type WindowResult =
       kind: 'WINDOW_CLOSED';
     };
 export async function checkWindow(config: ChainConfig, address: string): Promise<WindowResult> {
-  const window = await evmWindowStatus({ rest: config.rest, address });
+  const window = await evmWindowStatus({ rest: config.rest, address, fetch: retryGet });
   return window.live ? { kind: 'OPEN', window } : { kind: 'WINDOW_CLOSED' };
 }
 export async function openWindow(config: ChainConfig, account: UnifiedAccount, maxTxs: bigint, maxValue: bigint) {
