@@ -34,7 +34,13 @@ export const errorMessages = {
     'This ticket could not be checked against the pool. Ask the sender to check their payment, then retry.',
 } as const;
 export const errorMessage = (error: unknown) => {
-  const code = error instanceof Error ? error.message : 'REQUEST_FAILED';
+  let current: unknown = error;
+  let networkUnavailable = false;
+  for (let depth = 0; depth < 12 && current instanceof Error; depth++) {
+    if (current.message === 'NETWORK_UNAVAILABLE') networkUnavailable = true;
+    current = current.cause;
+  }
+  const code = networkUnavailable ? 'NETWORK_UNAVAILABLE' : error instanceof Error ? error.message : 'REQUEST_FAILED';
   return (
     (Object.hasOwn(errorMessages, code) ? errorMessages[code as keyof typeof errorMessages] : undefined) ??
     'The request could not be completed. Check your connection and account state, then retry.'
