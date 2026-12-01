@@ -1,0 +1,32 @@
+{
+  "command": "pnpm evidence --v1-video",
+  "status": "INCOMPLETE",
+  "reason": "LIVE_UI_REQUIRED_RESULTS_NOT_REACHED",
+  "origin": "https://use-quaestor.vercel.app",
+  "account": "qor1gumuhsxa3r3t9f6e5pxc4dz5nqujtrfpaq0w4f",
+  "funding": "Builder confirmed manual faucet success; app showed 100 QOR.",
+  "rpcErrorObserved": "RPC_ERROR {\n  code: -32000,\n  message: 'failed to fetch header by number (latest): failed to get rpc block from comet block: failed to get receipts from comet block: tx not found: hash=0x40e75f0149bf125eea6613be34ca1c1bfdb5542fd4809998ff9b7489c352ef69, error=tx not found, hash: 0x40e75f0149bf125eea6613be34ca1c1bfdb5542fd4809998ff9b7489c352ef69'\n}",
+  "views": [
+    {
+      "url": "https://use-quaestor.vercel.app/attack-lab",
+      "connectionError": true,
+      "ready": false
+    },
+    {
+      "url": "https://use-quaestor.vercel.app/app?view=auditor&book=0xb878a86609f1492d103847d8625177cb64b800f0b6c25ee2115766be35a02a16&demo=1",
+      "connectionError": true,
+      "ready": false
+    },
+    {
+      "url": "https://use-quaestor.vercel.app/app?view=account",
+      "connectionError": false,
+      "ready": false
+    },
+    {
+      "url": "https://use-quaestor.vercel.app/app?view=public&book=0xb878a86609f1492d103847d8625177cb64b800f0b6c25ee2115766be35a02a16",
+      "connectionError": false,
+      "ready": false
+    }
+  ],
+  "outputProduced": false
+}
