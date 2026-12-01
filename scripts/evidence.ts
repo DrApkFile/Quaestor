@@ -1,4 +1,5 @@
-if (process.argv[2] === '--m14-ai-usage-stats') await import('./ai-usage-stats.js');
+if (process.argv[2] === '--v1-video') await import('../video/evidence.js');
+else if (process.argv[2] === '--m14-ai-usage-stats') await import('./ai-usage-stats.js');
 else if (process.argv[2] === '--m13-clean-clone') await import('./m13-clean-clone.js');
 else if (process.argv[2] === '--m13-checks') await import('./m13-checks.js');
 else if (process.argv[2] === '--m13-secret-scan') await import('./m13-secret-scan.js');

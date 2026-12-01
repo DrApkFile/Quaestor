@@ -1,0 +1,32 @@
+import { chromium, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { z } from 'zod';
+import { record } from './capture.mjs';
+const role = process.argv[2];
+if (!['business', 'supplier1'].includes(role)) throw new Error('ROLE_REQUIRED');
+const fixture = z.object({ password: z.string(), roles: z.record(z.object({ backup: z.string(), address: z.string() })) }).passthrough().parse(JSON.parse(readFileSync('.accounts/m7b-browser/fixtures.json', 'utf8')));
+const backup = role === 'business' ? resolve('.accounts/m7b-browser/business-complete.json') : fixture.roles[role].backup;
+const browser = await chromium.connectOverCDP('http://localhost:9322');
+const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+const page = await context.newPage();
+await page.goto('https://use-quaestor.vercel.app/app?view=account');
+await page.getByLabel('Passphrase', { exact: true }).fill(fixture.password);
+await page.getByLabel('Restore encrypted backup', { exact: true }).setInputFiles(backup);
+await expect(page.getByRole('button', { name: 'Download backup', exact: true })).toBeEnabled({ timeout: 180000 });
+const download = page.waitForEvent('download', { timeout: 180000 });
+await page.getByRole('button', { name: 'Download backup', exact: true }).click();
+await (await download).saveAs(resolve(`.accounts/v1/${role}-backup.json`));
+await page.waitForFunction(() => !!window.quaestorM6, {}, { timeout: 120000 });
+const nav = name => page.getByRole('navigation').getByRole('button', { name, exact: true });
+await nav(role === 'business' ? 'Books' : 'Receive').click();
+await page.evaluate(() => scrollTo(0, 0));
+if (role === 'business') {
+  await record(page, 'business', async ({ click, hold }) => {
+    await hold(6500);
+    await click(nav('Grants'));
+    await hold(7500);
+  });
+  await context.close();
+} else console.log('SUPPLIER_CONTEXT_READY');
+process.exit();

@@ -1,0 +1,11 @@
+node_modules/
+assets/music.mp3
+assets/*.wav
+capture/*.webm
+capture/*.mp4
+capture/frames/
+out/
+.hyperframes/
+snapshots/
+
+.scaffold/
