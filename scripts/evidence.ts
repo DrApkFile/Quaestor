@@ -1,5 +1,11 @@
 if (
-  ['--v1b-network', '--v1b-network-live', '--v1b-judge-path', '--v1b-video-secret-scan'].includes(process.argv[2] ?? '')
+  [
+    '--v1b-network',
+    '--v1b-network-live',
+    '--v1b-judge-path',
+    '--v1b-video-secret-scan',
+    '--v1b-narrated-video',
+  ].includes(process.argv[2] ?? '')
 )
   await import('../video/v1b-evidence.js');
 else if (process.argv[2] === '--v1-video') await import('../video/evidence.js');

@@ -1,0 +1,50 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Bottom,Inter Tight,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,600,0,0,0,100,100,0,0,1,3,1,2,240,240,58,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.47,0:00:05.05,Bottom,,0,0,0,,Data encrypted today can be stolen now and\Ncracked by tomorrow’s quantum
+Dialogue: 0,0:00:05.05,0:00:08.34,Bottom,,0,0,0,,computers. This is Quaestor: private\Npayments,
+Dialogue: 0,0:00:08.52,0:00:11.77,Bottom,,0,0,0,,sealed business books, and one period at a\Ntime for your auditor.
+Dialogue: 0,0:00:13.73,0:00:17.30,Bottom,,0,0,0,,First, I activate my account. My keys never\Nleave my browser.
+Dialogue: 0,0:00:17.81,0:00:21.13,Bottom,,0,0,0,,One click registers my ML-DSA-87 signing key
+Dialogue: 0,0:00:22.76,0:00:26.35,Bottom,,0,0,0,,and my ML-KEM-1024 encryption key on\NQoreChain,
+Dialogue: 0,0:00:26.35,0:00:29.11,Bottom,,0,0,0,,and publishes my payment card. Now I’m ready\Nfor private payments.
+Dialogue: 0,0:00:29.11,0:00:33.29,Bottom,,0,0,0,,I deposit two test QOR into our own\Ndeployment of
+Dialogue: 0,0:00:33.29,0:00:36.57,Bottom,,0,0,0,,Gloam’s open-source pool on QoreChain.
+Dialogue: 0,0:00:36.57,0:00:40.33,Bottom,,0,0,0,,The zero-knowledge proof is built right in\Nmy browser;
+Dialogue: 0,0:00:40.76,0:00:44.91,Bottom,,0,0,0,,the wait is sped up here. Now I have a\Nprivate note ready to spend.
+Dialogue: 0,0:00:45.28,0:00:48.98,Bottom,,0,0,0,,Next, I pay my supplier half a QOR.
+Dialogue: 0,0:00:48.98,0:00:52.19,Bottom,,0,0,0,,The payment details are sealed to the\Nsupplier’s registered key.
+Dialogue: 0,0:00:52.53,0:00:55.22,Bottom,,0,0,0,,On their side, only their keys can open
+Dialogue: 0,0:00:57.50,0:00:59.29,Bottom,,0,0,0,,the ticket, and it’s checked against the\Npool.
+Dialogue: 0,0:00:59.29,0:01:02.78,Bottom,,0,0,0,,This is Northwind, a fictional demo
+Dialogue: 0,0:01:02.78,0:01:06.35,Bottom,,0,0,0,,business. Every payment becomes an\Nencrypted,
+Dialogue: 0,0:01:06.35,0:01:10.68,Bottom,,0,0,0,,signed entry in its books, and each period\Nis closed
+Dialogue: 0,0:01:10.68,0:01:14.36,Bottom,,0,0,0,,with a post-quantum signature checked on\Nchain.
+Dialogue: 0,0:01:14.36,0:01:17.03,Bottom,,0,0,0,,Grants share one period with the auditor;
+Dialogue: 0,0:01:17.41,0:01:18.71,Bottom,,0,0,0,,the others stay sealed.
+Dialogue: 0,0:01:19.35,0:01:23.70,Bottom,,0,0,0,,Now, the auditor’s view. A fresh browser\Ndecrypts only the
+Dialogue: 0,0:01:23.70,0:01:27.65,Bottom,,0,0,0,,periods it was granted. Five entries match
+Dialogue: 0,0:01:27.65,0:01:31.82,Bottom,,0,0,0,,real payments in the pool, and both periods\Nshow that holdings cover the
+Dialogue: 0,0:01:31.82,0:01:35.98,Bottom,,0,0,0,,books. Period C wasn’t shared, so it stays\Nsealed.
+Dialogue: 0,0:01:35.98,0:01:39.26,Bottom,,0,0,0,,I can open any entry to inspect its proof.
+Dialogue: 0,0:01:39.75,0:01:42.24,Bottom,,0,0,0,,We also tried to cheat it four ways:
+Dialogue: 0,0:01:42.73,0:01:45.31,Bottom,,0,0,0,,changed ciphertext, a reused receipt,
+Dialogue: 0,0:01:45.70,0:01:49.90,Bottom,,0,0,0,,a payment booked twice, and a closing\Nbalance the holdings don’t cover.
+Dialogue: 0,0:01:50.20,0:01:52.69,Bottom,,0,0,0,,Each one is caught, with the reason shown.
+Dialogue: 0,0:01:53.33,0:01:57.67,Bottom,,0,0,0,,Without a key, anyone can verify the anchors\Nand
+Dialogue: 0,0:01:57.67,0:02:00.10,Bottom,,0,0,0,,ciphertext fingerprints on chain,
+Dialogue: 0,0:02:00.10,0:02:01.89,Bottom,,0,0,0,,but nothing readable is revealed.
+Dialogue: 0,0:02:01.89,0:02:06.22,Bottom,,0,0,0,,Audited in two stages, every finding
+Dialogue: 0,0:02:06.22,0:02:09.73,Bottom,,0,0,0,,answered, and honest about limits:
+Dialogue: 0,0:02:09.92,0:02:11.40,Bottom,,0,0,0,,the pool’s proofs are still classical.
+Dialogue: 0,0:02:11.40,0:02:14.74,Bottom,,0,0,0,,Quaestor. Keep your books private for\Ndecades,
+Dialogue: 0,0:02:14.74,0:02:18.35,Bottom,,0,0,0,,and open them to your auditor one quarter at\Na time.

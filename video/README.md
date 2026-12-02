@@ -1,5 +1,21 @@
 # Quaestor screen video
 
+The builder's narrated delivery is `out/quaestor-final.mp4`, with a subtitle sidecar at `out/quaestor-final.srt`. It pairs the corrected screen footage with the builder-provided `out/mine.mp4`, a presenter window on the right, and bottom subtitles using the exact replacement script in `narration.json` and `../docs/VIDEO_SCRIPT.md`. Both originals remain separate. Personal footage, audio, music, transcripts and outputs stay ignored.
+
+`narration-edit.json` preserves the scene boundaries aligned to the spoken recording; `narration.ass` preserves the exact caption wording and timing. The 133.144-second presenter recording is slowed by 5.15% with pitch preserved, and each complete screen scene is retimed to its corresponding spoken section, for a 140-second final. No scenes are omitted. `narration-align.py` can rebuild the timing source from a local, ignored word-timestamp transcript; it is unnecessary for ordinary rerenders.
+
+Prepare the narration and render from the repository root:
+
+```sh
+mkdir -p video/out/narrated
+ffmpeg -y -i video/out/mine.mp4 -map 0:a:0 -af 'highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=9' -ar 48000 -ac 1 -c:a pcm_s24le video/out/narrated/voice-clean.wav
+node video/narration-render.mjs --preview 96
+node video/narration-render.mjs
+pnpm evidence --v1b-narrated-video
+```
+
+The finishing pass uses FFmpeg over the existing HyperFrames screen render. It uses the voice-free `out/joined.mp4` to avoid doubling the original music, mixes the project music at 7% with a speech-frequency dip and sidechain ducking, preserves logged click timing after retiming, limits output peaks, and renames the temporary final only after FFmpeg succeeds. The scoped scan checks the new presenter region every second, one full encoded frame per scene and subtitle text, and verifies the underlying screen video stream against the previous passed scan. Its report states the sampling and OCR limits explicitly.
+
 Authority: [V1](../docs/briefs/V1.md), [V1b](../docs/briefs/V1b.md), and the builder's [video correction](../docs/briefs/V1b-video-fix.md). The corrected delivery keeps all nine slots: 1920×1080, 30 fps, 140 seconds, music and clicks, no voice. See [the correction handoff](../docs/handoff/V1b-video-fix.md) for observed results and verification limits. The [original handoff](../docs/handoff/V1b.md) describes the rejected pending-card cut.
 
 `v1b-compose.mjs` writes editable HyperFrames sub-compositions and the complete timeline. Real click logs drive eased cursor movement and 1.45× zooms. Accelerated waits have a speed badge. The end card is static. The required auditor, attack-lab and public-check recordings must be CAPTURED; final assembly also requires their rendered files to be newer than their recordings. Diagnostic stills are never inputs.

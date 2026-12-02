@@ -1,0 +1,11 @@
+[
+  {"id":"landing","start":0,"end":10,"text":"Data encrypted today can be stolen now and cracked by tomorrow’s quantum computers. This is Quaestor: private payments, sealed business books, and one period at a time for your auditor."},
+  {"id":"activation","start":10,"end":28,"text":"First, I activate my account. My keys never leave my browser. One click registers my ML-DSA-87 signing key and my ML-KEM-1024 encryption key on QoreChain, and publishes my payment card. Now I’m ready for private payments."},
+  {"id":"deposit","start":28,"end":46,"text":"I deposit two test QOR into our own deployment of Gloam’s open-source pool on QoreChain. The zero-knowledge proof is built right in my browser; the wait is sped up here. Now I have a private note ready to spend."},
+  {"id":"payment","start":46,"end":60,"text":"Next, I pay my supplier half a QOR. The payment details are sealed to the supplier’s registered key. On their side, only their keys can open the ticket, and it’s checked against the pool."},
+  {"id":"business","start":60,"end":78,"text":"This is Northwind, a fictional demo business. Every payment becomes an encrypted, signed entry in its books, and each period is closed with a post-quantum signature checked on chain. Grants share one period with the auditor; the others stay sealed."},
+  {"id":"auditor","start":78,"end":102,"text":"Now, the auditor’s view. A fresh browser decrypts only the periods it was granted. Five entries match real payments in the pool, and both periods show that holdings cover the books. Period C wasn’t shared, so it stays sealed. I can open any entry to inspect its proof."},
+  {"id":"attacks","start":102,"end":118,"text":"We also tried to cheat it four ways: changed ciphertext, a reused receipt, a payment booked twice, and a closing balance the holdings don’t cover. Each one is caught, with the reason shown."},
+  {"id":"public","start":118,"end":128,"text":"Without a key, anyone can verify the anchors and ciphertext fingerprints on chain, but nothing readable is revealed."},
+  {"id":"end","start":128,"end":140,"text":"Audited in two stages, every finding answered, and honest about limits: the pool’s proofs are still classical. Quaestor. Keep your books private for decades, and open them to your auditor one quarter at a time."}
+]

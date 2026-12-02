@@ -1,0 +1,88 @@
+{
+  "sourceDuration": 133.143944,
+  "duration": 140,
+  "presenterSlowdown": 1.0514935624860264,
+  "sections": [
+    {
+      "id": "landing",
+      "start": 0,
+      "end": 10,
+      "text": "Data encrypted today can be stolen now and cracked by tomorrow\u2019s quantum computers. This is Quaestor: private payments, sealed business books, and one period at a time for your auditor.",
+      "index": 0,
+      "outputStart": 0,
+      "outputEnd": 12.72307210608092
+    },
+    {
+      "id": "activation",
+      "start": 10,
+      "end": 28,
+      "text": "First, I activate my account. My keys never leave my browser. One click registers my ML-DSA-87 signing key and my ML-KEM-1024 encryption key on QoreChain, and publishes my payment card. Now I\u2019m ready for private payments.",
+      "index": 30,
+      "outputStart": 12.72307210608092,
+      "outputEnd": 29.178946358987233
+    },
+    {
+      "id": "deposit",
+      "start": 28,
+      "end": 46,
+      "text": "I deposit two test QOR into our own deployment of Gloam\u2019s open-source pool on QoreChain. The zero-knowledge proof is built right in my browser; the wait is sped up here. Now I have a private note ready to spend.",
+      "index": 66,
+      "outputStart": 29.178946358987233,
+      "outputEnd": 45.06701408815109
+    },
+    {
+      "id": "payment",
+      "start": 46,
+      "end": 60,
+      "text": "Next, I pay my supplier half a QOR. The payment details are sealed to the supplier\u2019s registered key. On their side, only their keys can open the ticket, and it\u2019s checked against the pool.",
+      "index": 105,
+      "outputStart": 45.06701408815109,
+      "outputEnd": 59.325266795461616
+    },
+    {
+      "id": "business",
+      "start": 60,
+      "end": 78,
+      "text": "This is Northwind, a fictional demo business. Every payment becomes an encrypted, signed entry in its books, and each period is closed with a post-quantum signature checked on chain. Grants share one period with the auditor; the others stay sealed.",
+      "index": 139,
+      "outputStart": 59.325266795461616,
+      "outputEnd": 78.99871134957516
+    },
+    {
+      "id": "auditor",
+      "start": 78,
+      "end": 102,
+      "text": "Now, the auditor\u2019s view. A fresh browser decrypts only the periods it was granted. Five entries match real payments in the pool, and both periods show that holdings cover the books. Period C wasn\u2019t shared, so it stays sealed. I can open any entry to inspect its proof.",
+      "index": 179,
+      "outputStart": 78.99871134957516,
+      "outputEnd": 99.4712910111781
+    },
+    {
+      "id": "attacks",
+      "start": 102,
+      "end": 118,
+      "text": "We also tried to cheat it four ways: changed ciphertext, a reused receipt, a payment booked twice, and a closing balance the holdings don\u2019t cover. Each one is caught, with the reason shown.",
+      "index": 227,
+      "outputStart": 99.4712910111781,
+      "outputEnd": 112.98298328912352
+    },
+    {
+      "id": "public",
+      "start": 118,
+      "end": 128,
+      "text": "Without a key, anyone can verify the anchors and ciphertext fingerprints on chain, but nothing readable is revealed.",
+      "index": 260,
+      "outputStart": 112.98298328912352,
+      "outputEnd": 121.93119350587963
+    },
+    {
+      "id": "end",
+      "start": 128,
+      "end": 140,
+      "text": "Audited in two stages, every finding answered, and honest about limits: the pool\u2019s proofs are still classical. Quaestor. Keep your books private for decades, and open them to your auditor one quarter at a time.",
+      "index": 278,
+      "outputStart": 121.93119350587963,
+      "outputEnd": 140
+    }
+  ]
+}

@@ -1,17 +1,41 @@
-# Quaestor recording script — 2:55
+# Quaestor voiceover (2:20)
 
-## Recording setup
+Builder-supplied recording script for `video/out/mine.mp4`.
 
-Record each scene as its own clip. Cut proof and confirmation waits with the on-screen caption **waiting time cut**; never fake a result. Keep the finished video ≤ 3:00. No keys, mnemonics, passphrases or note secrets on screen; the intentionally public demo-auditor passphrase is the only exception. Use a previously backed-up, manually faucet-funded testnet account. Avoid account creation, backup and key-reveal panels while recording.
+## 0:00–0:10
 
-| Time | Screen | Voiceover |
-|---|---|---|
-| 0:00–0:15 | Landing page | "Data encrypted today can be stored and decrypted once quantum computers arrive. Business books have to stay private for decades. Quaestor keeps them sealed with post-quantum encryption, and opens them to your auditor one quarter at a time." |
-| 0:15–0:45 | Account → Activate quantum-safe account (on an account already backed up and funded from the faucet); the three progress steps; show **Ready for private payments**, then open **Details** (algorithms) and **Transaction details** (receipts) | "Activation registers this browser's ML-DSA-87 signing key and ML-KEM-1024 encryption key with QoreChain and publishes a signed payment card. Every key is created and kept in the browser." |
-| 0:45–1:15 | **Wallet** → **Deposit amount** 2 QOR → **Deposit privately** → **Open window and continue** if requested; **Pay** → **Recipient qor1 address** (demo supplier), **Payment amount** 0.5 QOR → **Prove and pay** | "Money moves through our deployment of Gloam's open-source private pool on QoreChain. The payment details are sealed with ML-KEM-1024 plus X25519 to the supplier's registered key. Only the supplier can open them." |
-| 1:15–1:50 | Landing → Try the demo auditor: periods A/B: five **Matches a real payment**, two **Holdings cover the books**; C: **Not shared with you**; expand **Proof details** | "This is a fictional business's book. The business granted the auditor two periods. The auditor's browser decrypts just those, checks each entry's ML-DSA signature and on-chain anchor, and matches every payment to the pool. Period C was never shared, so it stays sealed." |
-| 1:50–2:15 | **Attack lab** → **Read attack book from chain**: the four refusals | "We tried to cheat it: changed ciphertext, a receipt reused in the wrong book, holdings that don't cover the books, and one payment booked twice. Each one is caught." |
-| 2:15–2:35 | **Public check** → **Check chain** | "Without a key, anyone sees only anchors, counts and ciphertext. Each period close is signed with ML-DSA-87 and verified on chain by QoreChain's post-quantum precompile." |
-| 2:35–2:55 | README evidence and audit table, then the cover image | "Hedged ML-DSA-87 and ML-KEM-1024, NIST category 5. A two-stage QoreChain AI audit with every finding answered. Testnet only, and the pool's zero-knowledge proofs are still classical: we say so. Quaestor: private for decades, open one quarter at a time." |
+Data encrypted today can be stolen now and cracked by tomorrow’s quantum computers. This is Quaestor: private payments, sealed business books, and one period at a time for your auditor.
 
-Activation progress labels: “Securing your account with a quantum-safe signature (1/3)”, “Publishing your quantum-safe encryption key, so people can pay you privately (2/3)”, “Publishing your payment card (3/3)”. Demo supplier: `qor1uz3zu3883m06vcguymnkxema9uantwxn8dmmw2`. Confirm the transaction-window estimate shown for each action; an existing sufficient window may skip the dialog. The ticket also retains an authorized payer self-copy; “Only the supplier” refers to outsiders, not that self-copy. Demo periods are daily demo-scale periods; quarter-by-quarter describes the product boundary.
+## 0:10–0:28
+
+First, I activate my account. My keys never leave my browser. One click registers my ML-DSA-87 signing key and my ML-KEM-1024 encryption key on QoreChain, and publishes my payment card. Now I’m ready for private payments.
+
+## 0:28–0:46
+
+I deposit two test QOR into our own deployment of Gloam’s open-source pool on QoreChain. The zero-knowledge proof is built right in my browser; the wait is sped up here. Now I have a private note ready to spend.
+
+## 0:46–1:00
+
+Next, I pay my supplier half a QOR. The payment details are sealed to the supplier’s registered key. On their side, only their keys can open the ticket, and it’s checked against the pool.
+
+## 1:00–1:18
+
+This is Northwind, a fictional demo business. Every payment becomes an encrypted, signed entry in its books, and each period is closed with a post-quantum signature checked on chain. Grants share one period with the auditor; the others stay sealed.
+
+## 1:18–1:42
+
+Now, the auditor’s view. A fresh browser decrypts only the periods it was granted. Five entries match real payments in the pool, and both periods show that holdings cover the books. Period C wasn’t shared, so it stays sealed. I can open any entry to inspect its proof.
+
+## 1:42–1:58
+
+We also tried to cheat it four ways: changed ciphertext, a reused receipt, a payment booked twice, and a closing balance the holdings don’t cover. Each one is caught, with the reason shown.
+
+## 1:58–2:08
+
+Without a key, anyone can verify the anchors and ciphertext fingerprints on chain, but nothing readable is revealed.
+
+## 2:08–2:20
+
+Audited in two stages, every finding answered, and honest about limits: the pool’s proofs are still classical. Quaestor. Keep your books private for decades, and open them to your auditor one quarter at a time.
+
+ML-DSA = “em-el-dee-ess-ay” · ML-KEM = “em-el-kem” · QOR = “kor” · QoreChain = “core-chain” · Quaestor = “kwy-stor” · Gloam rhymes with “home”.
