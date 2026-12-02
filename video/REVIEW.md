@@ -9,3 +9,5 @@ HyperFrames 0.10.6 check passed: lint 0 errors/4 warnings; runtime, layout, moti
 Registry search failed with a network timeout, so the simple cursor and eased zooms were authored locally. Music is the builder-identified project assets/music.mp3 and is ignored. GSAP is bundled locally. Full Chrome aborted; installed headless shell produces the reviewed snapshots and renders. Three background preview attempts did not become ready; snapshot and render browser sessions work. The source remains editable with the HyperFrames desktop app.
 
 Final encoding, technical verification and secret-scan results are recorded in ../docs/handoff/V1b.md; this review does not assert an unfinished artifact passed.
+
+Delivery completed: final MP4 verified at 1920×1080, 30 fps, 4200 frames and exactly 140 seconds, with stereo audio. All nine decoded final stills were reviewed. The finished-video scan passed 140 one-second samples (103 byte-distinct images), with zero known-secret matches. A fresh full gate passed after the concurrent run timed out. See the handoff for evidence and limits.
