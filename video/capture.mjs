@@ -19,6 +19,11 @@ export async function record(page, scene, action) {
   await page.exposeBinding(`v1click_${scene}`, (_, event) => {
     clicks.push({ scene, timestamp: (performance.now() - start) / 1000, ...event });
   });
+  await page.addInitScript(name => {
+    document.addEventListener('click', event => {
+      window[name]({ x: event.clientX, y: event.clientY });
+    }, true);
+  }, `v1click_${scene}`);
   await page.evaluate(name => {
     window.addEventListener('click', event => {
       window[name]({ x: event.clientX, y: event.clientY });
