@@ -33,7 +33,7 @@ for(const [id,start,duration] of schedule) {
  }
  if(process.argv.includes('--prepare'))continue;
  if(source?.status==='CAPTURED'&&!existsSync(`video/assets/footage/${id}.mp4`))throw new Error('PREPARED_FOOTAGE_REQUIRED');
- run('node',['/home/kingghidorah/.agents/skills/hyperframes/scripts/plugin-cli.mjs','--cli-version','0.10.6','render','--composition',`render-scenes/${id}.html`,'--output',`out/${id}.tmp.mp4`,'--fps','30','--workers','1','--low-memory-mode','--no-wait','--no-browser-gpu']);
+ run('node',['/home/kingghidorah/.agents/skills/hyperframes/scripts/plugin-cli.mjs','--cli-version','0.10.6','render','--composition',`render-scenes/${id}.html`,'--output',`out/${id}.tmp.mp4`,'--fps','30','--workers','2','--low-memory-mode','--no-wait','--no-browser-gpu']);
  renameSync(`video/out/${id}.tmp.mp4`,`video/out/${id}.mp4`);
  run('ffmpeg',['-y','-ss',String(duration*.65),'-i',`video/out/${id}.mp4`,'-frames:v','1',`video/out/stills/${id}.png`]);
 }
