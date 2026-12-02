@@ -1,5 +1,7 @@
 # How it's made
 
+[Watch the 2:20 narrated video](https://youtu.be/8xrbtRvCViY?si=mRxQE9NYlOlPuXgm).
+
 Quaestor combines private payments with books an auditor can open one period at a time. A Vite/React browser keeps keys and notes locally. Our deployment of Gloam's MIT-licensed shielded pool runs on QoreChain Diana. BlobBoard events store ciphertext; Books anchors ciphertext hashes. An allowlisted Vercel relay handles public queries and signed transactions around REST/consensus CORS restrictions.
 
 QoreSeal seals anonymous ML-KEM-1024 + X25519 tickets and grants to registry-verified recipients. QoreSign binds signed entries and closes. The QoreChain SDK handles key registration, hybrid native transactions and EVM windows; Books requires possession-proven pqcKeyStatus and pqcVerify. The window helper came from create-qorechain-dapp.

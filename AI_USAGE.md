@@ -2,6 +2,8 @@
 
 ## In short
 
+Solo student builder, 12 days (20 Nov – 2 Dec 2026).
+
 Two models from two vendors held fixed roles: Claude (Anthropic) researched, planned, wrote milestone briefs and reviewed every handoff; Codex (OpenAI) implemented, tested, ran live evidence and wrote handoffs ([builder's account](docs/briefs/M14.md), [day 1 log](docs/ai-log/2026-11-20.md)). The builder owned product decisions and milestone approvals and alone supplied manual funding, claimed the faucet and ran the QCAI audits ([signup log](docs/ai-log/2026-11-25.md), [audit exports](docs/AUDIT.md), [role record](docs/briefs/M14.md)). No AI runs inside the product: its [PRD non-goals](briefing/PRD.md) exclude AI features and its [architecture](README.md#architecture-and-verification) places cryptography and verdicts in browser/core/chain code. Nothing an AI wrote counted as a proven product claim until tests, applicable live receipts and the [claims gate](scripts/checkClaims.ts) agreed; [M13's handoff](docs/handoff/M13.md) records that final verification.
 
 ## The loop
@@ -33,7 +35,7 @@ Stopping was part of execution. [M10b](docs/briefs/M10b.md) required a deployed-
 | Passing TypeScript / distinct contract tests | 83 / 22 |
 | Evidence files / failure-bearing records | 429 / 59 |
 | Unique recorded live transaction hashes | 480 |
-| Review correction examples below | 12 |
+| Review correction examples in the frozen census | 12 |
 
 “Failed attempts” means failure-bearing evidence records under the report's explicit rules, not unique executions: one interrupted run can leave several records. Transaction hashes are deduplicated live references in typed transaction fields, including failed/unconfirmed broadcasts, not a claim that every hash succeeded. Expected refusal controls are not automatically counted as failed runs. See the [methodology](evidence/m14-ai-usage-stats.json).
 
@@ -59,10 +61,11 @@ Stopping was part of execution. [M10b](docs/briefs/M10b.md) required a deployed-
 | A fixed 3M gas limit overpaid under Diana's 50% floor | Gas uses ceil(estimate × 1.25), a cap and checks against the signed window budget; the live fee-market query confirmed 0.5 | [M1 review](docs/reviews/M1-review.md), [gas evidence](evidence/m1-gas.json), [policy](evidence/m1-gas-policy.json) |
 | M10 cancellation looked like expiry | Added WINDOW_DECLINED and an accessible in-app modal replacing confirm(), with distinct cancellation/expiry tests | [M10b brief](docs/briefs/M10b.md), [handoff](docs/handoff/M10b.md) |
 | Automatic windows assumed reopening worked | S-WINDOW-REOPEN proved live replacement and a spend using the larger budget before signup relied on it | [Spike evidence](evidence/m10b-window-reopen.json), [M10b log](docs/ai-log/2026-11-25.md) |
-| Builder brought an ML-DSA settings article | M11 inspected installed libraries and found deterministic signing; M12 hedged our own ML-DSA-87 signatures, FIPS 204's default, and proved a live close | [M14 attribution](docs/briefs/M14.md), [settings](evidence/m11-pq-settings.json), [live close](evidence/m12-hedged-close.json) |
+| Builder brought QDay Network's ML-DSA explainer (Nov 2026) | M11 inspected installed libraries and found deterministic signing; M12 hedged our own ML-DSA-87 signatures, FIPS 204's default, and proved a live close | [M14 attribution](docs/briefs/M14.md), [settings](evidence/m11-pq-settings.json), [live close](evidence/m12-hedged-close.json) |
 | Builder questioned Claude's upstream audit assertion | M11 removed “audited upstream”; AUDIT makes no vendor audit-status claim either way | [Original M10 prompt](docs/briefs/M10.md), [M11 correction](docs/briefs/M11.md), [AUDIT](docs/AUDIT.md) |
 | QCAI reported 11 findings across four runs | Each received source analysis and a test or live check; none was accepted or dismissed without one. No logic change; bytecode equivalence proven | [All responses and PDFs](docs/AUDIT.md), [equivalence](evidence/m11-bytecode-equivalence.json), [live signature checks](evidence/m13-short-signature.json) |
 | M10b manual funding timed out | Kept the failure; explicitly authorized retry used a new account and uninterrupted run, never resumed that failed session | [Retry brief](docs/briefs/M10b-retry.md), [failed record](evidence/m10-fresh-signup-attempt-1795595160341.json), [log](docs/ai-log/2026-11-25.md) |
+| V1 hit intermittent QoreChain RPC errors (“failed to fetch header … tx not found”); Codex refused to fake footage but wrongly stopped the whole job, and acknowledged that mistake | V1b added bounded retries for read-only calls only; broadcasts are never retried. After a further fix reused public history within each pinned decision, the judge path passed live and real footage was filmed | [Failed V1](docs/handoff/V1.md), [builder correction](docs/briefs/V1b.md), [retry handoff](docs/handoff/V1b.md), [live judge-path recovery](evidence/v1b-scene-recovery.json), [corrected filming](docs/handoff/V1b-video-fix.md), [builder account](docs/briefs/M15.md) |
 
 ## What the AI got wrong
 
@@ -90,7 +93,7 @@ Stopping was part of execution. [M10b](docs/briefs/M10b.md) required a deployed-
 - Required Muuve's visual style and a UX upgrade beyond rubric compliance: [M6](docs/briefs/M6.md), [M9](docs/briefs/M9.md), [M14 attribution](docs/briefs/M14.md).
 - Demanded separate privacy and realistic fictional judge books: [M8](docs/briefs/M8.md).
 - Ran and exported QCAI audits: [M11](docs/briefs/M11.md), [M13](docs/briefs/M13.md), [PDF records](docs/AUDIT.md).
-- Brought the ML-DSA settings article; its URL is absent from the saved briefs, so attribution rests on the [builder's M14 account](docs/briefs/M14.md).
+- Brought QDay Network's ML-DSA explainer (Nov 2026), prompting inspection of signing settings and hedged application signatures: [builder's account](docs/briefs/M14.md), [final docs brief](docs/briefs/M15.md).
 - Questioned the unsupported audit claim: [M14 attribution](docs/briefs/M14.md), [M11 removal instruction](docs/briefs/M11.md).
 - Supplied live-account funding manually, including fresh signup; subsequent scripted transfers used existing funds: [day 1](docs/ai-log/2026-11-20.md), [funding log](docs/ai-log/2026-11-25.md).
 
@@ -109,4 +112,4 @@ Stopping was part of execution. [M10b](docs/briefs/M10b.md) required a deployed-
 
 Tests and receipts establish scoped behavior; agreement between models does not certify security. Browser interception/OCR detect known values and encodings in exercised flows, not every possible leak. The claims checker verifies mappings, existing support and text drift, not semantic truth automatically ([scan limits](evidence/m13-secret-scan.json), [checker](scripts/checkClaims.ts)).
 
-QCAI is an AI audit, not certification; all four runs left quantum safety unscored ([AUDIT](docs/AUDIT.md)). The pool's Groth16/BN254 proofs remain classical, and metadata, authorized copying and declared-opening limits remain explicit ([threat model](THREAT_MODEL.md)). Independent human judge walkthrough, final video and external submission verification remain unperformed in the [M13 handoff](docs/handoff/M13.md); this account does not close them.
+QCAI is an AI audit, not certification; all four runs left quantum safety unscored ([AUDIT](docs/AUDIT.md)). The pool's Groth16/BN254 proofs remain classical, and metadata, authorized copying and declared-opening limits remain explicit ([threat model](THREAT_MODEL.md)). The [final 2:20 video](https://youtu.be/8xrbtRvCViY?si=mRxQE9NYlOlPuXgm) is delivered, with [technical checks and sampled scan limits](docs/handoff/V1b-narrated.md). Independent human judge walkthrough and external submission verification remain unperformed in the [M13 handoff](docs/handoff/M13.md); this account does not close them.

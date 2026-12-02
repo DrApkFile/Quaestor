@@ -2,31 +2,172 @@
   "sections": [
     {
       "heading": "Quaestor",
-      "textSha256": "dbcaf3bf317d6b704d4c84c8b4b11935a8e37a5b31b56810032b66430830dbd9",
+      "textSha256": "48e02e0530319c62b4707c5036a30e83ce434da59f83d0017db8d485e665a3a4",
       "claims": [
         "C1",
         "C7",
-        "C8"
+        "C8",
+        "C15",
+        "C2",
+        "C6"
       ],
       "evidence": [
         "evidence/m2b-ticket-anonymous.json",
         "evidence/m8-kits.json",
-        "docs/handoff/M7.md"
+        "docs/handoff/M7.md",
+        "docs/briefs/M15.md",
+        "docs/handoff/V1b-narrated.md",
+        "docs/handoff/V1b-video-fix.md",
+        "docs/handoff/V1b.md",
+        "evidence/v1-video.json",
+        "evidence/v1b-scene-recovery.json",
+        "evidence/v1b-narrated-video-secret-scan.json",
+        "evidence/m3-books.json",
+        "evidence/m7b-browser.json"
       ],
       "code": [
         "apps/web/package.json",
-        "packages/chain/src/tickets/ticket.ts"
+        "packages/chain/src/tickets/ticket.ts",
+        "docs/VIDEO_SCRIPT.md",
+        "packages/chain/src/readRetry.ts",
+        "packages/core/src/period.ts",
+        "packages/core/src/entry.ts",
+        "packages/chain/src/chainAudit.ts"
       ],
       "tests": [
         {
           "path": "packages/chain/test/tickets.test.ts",
           "name": "T-TICKET seals a real two-recipient hybrid envelope within 8192 bytes and opens for both recipients"
+        },
+        {
+          "path": "packages/chain/test/readRetry.test.ts",
+          "name": "A12 broadcasts are never retried"
+        },
+        {
+          "path": "packages/core/test/verdict.test.ts",
+          "name": "T-HOLDINGS derives declared balances and checks every proof/nullifier before coverage"
+        }
+      ]
+    },
+    {
+      "heading": "At a glance",
+      "textSha256": "a1169215dc642ead69536bdb29b7dbc4a56d086fcbbd52b13d59451c291f88fb",
+      "claims": [
+        "C1",
+        "C7",
+        "C8",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "M7b",
+        "C10",
+        "C11",
+        "M0",
+        "M5",
+        "C12",
+        "C9",
+        "M1b",
+        "C13"
+      ],
+      "evidence": [
+        "evidence/m2b-ticket-anonymous.json",
+        "evidence/m8-kits.json",
+        "docs/handoff/M7.md",
+        "evidence/m7b-browser.json",
+        "evidence/m7b-fresh-auditors.json",
+        "evidence/m7b-image-secret-scan.json",
+        "evidence/m8-privacy-browser.json",
+        "evidence/m7-duplicate.json",
+        "evidence/m7-attack-browser.json",
+        "evidence/m7-browser-initial.json",
+        "evidence/m9-unit.json",
+        "evidence/m9-deploy.json",
+        "evidence/m9-judge-after.json",
+        "evidence/m9-fresh-signup.json",
+        "evidence/m9-activation-cost.json",
+        "evidence/m10-signup-attempts/m10-1795594340224-d0023e20cd51bf67/report.json",
+        "evidence/m10-signup-cost.json",
+        "evidence/m3-precompiles.json",
+        "evidence/m2-ticket.json",
+        "evidence/m3-books.json",
+        "evidence/m0-deploy.json",
+        "evidence/m5-blobs.json",
+        "evidence/m11-pq-gas.json",
+        "evidence/m11-pq-settings.json",
+        "spikes/s03-output.txt",
+        "evidence/m8-cover.json",
+        "evidence/m1b-fusd.json",
+        "docs/AUDIT.md",
+        "evidence/m11-bytecode-equivalence.json",
+        "evidence/m13-short-signature.json",
+        "evidence/m12-hedged-close.json",
+        "docs/PQ_PARAMETERS.md"
+      ],
+      "code": [
+        "apps/web/package.json",
+        "packages/chain/src/tickets/ticket.ts",
+        "apps/web/e2e/m7.spec.ts",
+        "apps/web/e2e/m7FreshAuditors.ts",
+        "apps/web/src/AttackLab.tsx",
+        "apps/web/src/AuditorView.tsx",
+        "apps/web/e2e/m9Signup.spec.ts",
+        "contracts/src/Books.sol",
+        "packages/chain/src/window.ts",
+        "tools/evm-window/package.json",
+        "tools/evm-window/scripts/window.ts",
+        "packages/core/src/signing.ts",
+        "contracts/src/BlobBoard.sol",
+        "docs/PQ_PARAMETERS.md",
+        "scripts/m11-pq-gas.ts",
+        "THREAT_MODEL.md",
+        "DECISIONS.md",
+        "packages/core/src/holdingsSelection.ts",
+        "apps/web/src/business/close.ts",
+        "contracts/test/BlobBoard.t.sol"
+      ],
+      "tests": [
+        {
+          "path": "packages/chain/test/tickets.test.ts",
+          "name": "T-TICKET seals a real two-recipient hybrid envelope within 8192 bytes and opens for both recipients"
+        },
+        {
+          "path": "apps/web/e2e/m7.spec.ts",
+          "name": "T-NOPLAIN-WEB daily A/B closed, C private, complete backup and B-only grant"
+        },
+        {
+          "path": "packages/core/test/verdict.test.ts",
+          "name": "T-HOLDINGS derives declared balances and checks every proof/nullifier before coverage"
+        },
+        {
+          "path": "apps/web/test/activation.test.ts",
+          "name": "A11 activation resumes from chain state without repeating a completed registration"
+        },
+        {
+          "path": "apps/web/e2e/m9Signup.spec.ts",
+          "name": "T-NOPLAIN-WEB M9 fresh signup activates deposits pays and receives through the live UI"
+        },
+        {
+          "path": "packages/core/test/holdingsSelection.test.ts",
+          "name": "T-HOLDINGS-D16 selects the largest covering notes and refuses coverage requiring more than four"
+        },
+        {
+          "path": "contracts/test/Books.t.sol",
+          "name": "testQ2MaximumIndexPanicsAndRollsBack"
+        },
+        {
+          "path": "contracts/test/Books.t.sol",
+          "name": "testS2_4TruncatedAndEmptySignaturesRevertBadSignatureAndPreserveOpenPeriod"
+        },
+        {
+          "path": "contracts/test/BlobBoard.t.sol",
+          "name": "testRejectsMoreThan24576Bytes"
         }
       ]
     },
     {
       "heading": "Try it in three steps",
-      "textSha256": "88ae26e671ab27c44a014047c80acc92447f5062dc92e95f54aaa7241cb97c88",
+      "textSha256": "ba16a5a1697dde50f02538b7a0e1cb5132f7690a84ae713d8ec1ecfc1ded1856",
       "claims": [
         "C3",
         "C4",
@@ -80,7 +221,7 @@
     },
     {
       "heading": "How it works",
-      "textSha256": "cd2e4ff61d93643cf10e7154a4e7cf853226100539c5cb71628dde5a754b6bdf",
+      "textSha256": "77ff72e9493abf9e5d42347cad0562ebc486acf9d23ae3a899916f5e75319203",
       "claims": [
         "C1",
         "C2",
@@ -111,7 +252,7 @@
     },
     {
       "heading": "Encrypted Apps requirements, with evidence",
-      "textSha256": "992039cb3287f788e067ce28780941ebda55e3be54ad7bebc84782c1cf50bc3e",
+      "textSha256": "09b473ac989e14636facf632bf00ef38e8aff1628c59e7dd80c73999caac79a3",
       "claims": [
         "C1",
         "C5",
@@ -155,7 +296,7 @@
     },
     {
       "heading": "QoreChain features used",
-      "textSha256": "d895170adb4971b50da6835932c41675a2a88cb8b8791d3f0b57b53022101362",
+      "textSha256": "5b30a9a9f324311af223c748bb6dae3a86b157be747af2db8d9c834e7c8b3583",
       "claims": [
         "C7",
         "M0",
@@ -224,11 +365,12 @@
     },
     {
       "heading": "On-chain testnet addresses",
-      "textSha256": "97f81e70c99db7de523786a2f042668dea3b7b804b5d48d19d890f2d85bf1158",
+      "textSha256": "1ba651052496acaeb24dfc3e53d39fc2bb276de62bb2756b3844c489a5b14ce5",
       "claims": [
         "M0",
         "M5",
-        "C7"
+        "C7",
+        "C15"
       ],
       "evidence": [
         "evidence/m0-deploy.json",
@@ -237,22 +379,35 @@
         "evidence/m4-books-v2.json",
         "evidence/m4-verdicts.json",
         "evidence/m2-ticket.json",
-        "evidence/m8-kits.json"
+        "evidence/m8-kits.json",
+        "docs/briefs/M15.md",
+        "docs/handoff/V1b-narrated.md",
+        "docs/handoff/V1b-video-fix.md",
+        "docs/handoff/V1b.md",
+        "evidence/v1-video.json",
+        "evidence/v1b-scene-recovery.json",
+        "evidence/v1b-narrated-video-secret-scan.json"
       ],
       "code": [
         "config/diana.json",
-        "config/m5.json"
+        "config/m5.json",
+        "docs/VIDEO_SCRIPT.md",
+        "packages/chain/src/readRetry.ts"
       ],
       "tests": [
         {
           "path": "packages/chain/test/tickets.test.ts",
           "name": "T-TICKET seals a real two-recipient hybrid envelope within 8192 bytes and opens for both recipients"
+        },
+        {
+          "path": "packages/chain/test/readRetry.test.ts",
+          "name": "A12 broadcasts are never retried"
         }
       ]
     },
     {
       "heading": "What we don't claim",
-      "textSha256": "77a10e16170ad672c44c13cb4d64afe0e54d817a7b673fdab9cdf6e6357245bb",
+      "textSha256": "8f732ec73f3d457b9808e5b181798fedef3a7a65164abc73648a5f7515239a32",
       "claims": [
         "C1",
         "C5",
@@ -261,7 +416,8 @@
         "C9",
         "M1b",
         "C11",
-        "C13"
+        "C13",
+        "C15"
       ],
       "evidence": [
         "evidence/m2b-ticket-anonymous.json",
@@ -277,7 +433,14 @@
         "evidence/m10-signup-attempts/m10-1795594340224-d0023e20cd51bf67/report.json",
         "docs/AUDIT.md",
         "evidence/m11-bytecode-equivalence.json",
-        "evidence/m13-short-signature.json"
+        "evidence/m13-short-signature.json",
+        "docs/briefs/M15.md",
+        "docs/handoff/V1b-narrated.md",
+        "docs/handoff/V1b-video-fix.md",
+        "docs/handoff/V1b.md",
+        "evidence/v1-video.json",
+        "evidence/v1b-scene-recovery.json",
+        "evidence/v1b-narrated-video-secret-scan.json"
       ],
       "code": [
         "THREAT_MODEL.md",
@@ -286,7 +449,9 @@
         "apps/web/src/business/close.ts",
         "apps/web/e2e/m9Signup.spec.ts",
         "contracts/src/Books.sol",
-        "contracts/test/BlobBoard.t.sol"
+        "contracts/test/BlobBoard.t.sol",
+        "docs/VIDEO_SCRIPT.md",
+        "packages/chain/src/readRetry.ts"
       ],
       "tests": [
         {
@@ -312,6 +477,10 @@
         {
           "path": "contracts/test/BlobBoard.t.sol",
           "name": "testRejectsMoreThan24576Bytes"
+        },
+        {
+          "path": "packages/chain/test/readRetry.test.ts",
+          "name": "A12 broadcasts are never retried"
         }
       ]
     },
@@ -342,11 +511,66 @@
       ]
     },
     {
+      "heading": "Evidence history",
+      "textSha256": "aef1e1e7be9bc65ff42a34eed00b88dd5a74f55d1ca51510e121f0026dd295d1",
+      "claims": [
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "M7b",
+        "C10",
+        "C11"
+      ],
+      "evidence": [
+        "evidence/m7b-browser.json",
+        "evidence/m7b-fresh-auditors.json",
+        "evidence/m7b-image-secret-scan.json",
+        "evidence/m8-privacy-browser.json",
+        "evidence/m7-duplicate.json",
+        "evidence/m7-attack-browser.json",
+        "evidence/m7-browser-initial.json",
+        "evidence/m9-unit.json",
+        "evidence/m9-deploy.json",
+        "evidence/m9-judge-after.json",
+        "evidence/m9-fresh-signup.json",
+        "evidence/m9-activation-cost.json",
+        "evidence/m10-signup-attempts/m10-1795594340224-d0023e20cd51bf67/report.json",
+        "evidence/m10-signup-cost.json"
+      ],
+      "code": [
+        "apps/web/e2e/m7.spec.ts",
+        "apps/web/e2e/m7FreshAuditors.ts",
+        "apps/web/src/AttackLab.tsx",
+        "apps/web/src/AuditorView.tsx",
+        "apps/web/e2e/m9Signup.spec.ts"
+      ],
+      "tests": [
+        {
+          "path": "apps/web/e2e/m7.spec.ts",
+          "name": "T-NOPLAIN-WEB daily A/B closed, C private, complete backup and B-only grant"
+        },
+        {
+          "path": "packages/core/test/verdict.test.ts",
+          "name": "T-HOLDINGS derives declared balances and checks every proof/nullifier before coverage"
+        },
+        {
+          "path": "apps/web/test/activation.test.ts",
+          "name": "A11 activation resumes from chain state without repeating a completed registration"
+        },
+        {
+          "path": "apps/web/e2e/m9Signup.spec.ts",
+          "name": "T-NOPLAIN-WEB M9 fresh signup activates deposits pays and receives through the live UI"
+        }
+      ]
+    },
+    {
       "heading": "Credits and licence",
-      "textSha256": "8e76715998d4d9668599ae01a5cee23d667d61642fe3dbb7476668029e83ba26",
+      "textSha256": "e565d4aca882a4831dd5300bed463b9dce0368b6006869ed30e3f7f689db3305",
       "claims": [
         "C9",
-        "C7"
+        "C7",
+        "C15"
       ],
       "evidence": [
         "NOTICE",
@@ -354,7 +578,14 @@
         "evidence/m8-cover.json",
         "evidence/m8-repo.json",
         "evidence/m8-kits.json",
-        "docs/design/muuve-style.md"
+        "docs/design/muuve-style.md",
+        "docs/briefs/M15.md",
+        "docs/handoff/V1b-narrated.md",
+        "docs/handoff/V1b-video-fix.md",
+        "docs/handoff/V1b.md",
+        "evidence/v1-video.json",
+        "evidence/v1b-scene-recovery.json",
+        "evidence/v1b-narrated-video-secret-scan.json"
       ],
       "code": [
         "apps/web/package.json",
@@ -362,7 +593,9 @@
         "tools/evm-window/package.json",
         "docs/design/cover.html",
         "scripts/ocr-requirements.txt",
-        "AI_USAGE.md"
+        "AI_USAGE.md",
+        "docs/VIDEO_SCRIPT.md",
+        "packages/chain/src/readRetry.ts"
       ],
       "tests": [
         {
@@ -372,6 +605,10 @@
         {
           "path": "packages/chain/test/claims.test.ts",
           "name": "T-CLAIMS refuses unproven, unmapped, drifted, missing and unobserved submission claims"
+        },
+        {
+          "path": "packages/chain/test/readRetry.test.ts",
+          "name": "A12 broadcasts are never retried"
         }
       ]
     }

@@ -188,3 +188,13 @@ Builder brief: [M14](briefs/M14.md). Product, contract and deployment changes ar
 - [x] Compile a review index, marking missing explicit verdicts rather than inferring chat content.
 - [x] Add reproducible frozen-M13 statistics and README summary with claims mapping.
 - [x] Full gate including claims and final handoff complete; final delivery is its commit, push and stop.
+
+## M15 — Final judge-facing documentation pass
+
+Builder brief: [M15](briefs/M15.md). Docs only; no app, contract or deployment changes, no secrets.
+- [x] Preserve the full message, including the final YouTube link.
+- [x] Put the plain-language purpose, link row and six at-a-glance bullets before Try it; retain evidence and move history near the end.
+- [x] Mark video delivered, retain audit CLI and other unfinished limits, link the narration and fresh signup account evidence.
+- [x] Put testnet retry guidance directly under the JUDGES title; update AI_USAGE attribution, review correction and limits.
+- [x] Keep every prior claims mapping and add support for new sections and delivered video.
+- [ ] Run the full gate and link check over README, JUDGES and AI_USAGE; hand off, push before 23:30 Lagos, and stop.
