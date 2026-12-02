@@ -1,5 +1,7 @@
 # Handoff V1b — resilient reads and a real-capture video
 
+Superseded video delivery: [the correction handoff](V1b-video-fix.md) records fresh successful auditor, attack-lab and public-check filming. The pending-card limitations below describe the rejected first cut.
+
 Date (UTC): 2026-12-02
 Agent: Codex
 Status: delivery artifact and final verification complete, with the filming limitations listed below.
