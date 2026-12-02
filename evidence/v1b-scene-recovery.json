@@ -1,0 +1,87 @@
+{
+  "command": "QUAESTOR_V1B_CAPTURE=1 pnpm evidence --v1b-judge-path",
+  "origin": "https://use-quaestor.vercel.app",
+  "deployment": {
+    "origin": "https://use-quaestor.vercel.app",
+    "entry": "/assets/index-eXz8Lb_C.js",
+    "markerPath": "/assets/App-xaceoWk6.js",
+    "marker": true,
+    "at": "2026-12-02T07:18:55.034Z"
+  },
+  "results": [
+    {
+      "scene": "auditor",
+      "at": "2026-12-02T07:18:59.796Z",
+      "status": "PASSED",
+      "probe": {
+        "at": "2026-12-02T07:18:58.586Z",
+        "healthy": true
+      },
+      "source": "v1b-auditor-recovered-1796195939796",
+      "duration": 150.634663208,
+      "logRequests": 161,
+      "codes": [
+        "HOLDINGS_COVER_BOOKS",
+        "MATCHED",
+        "MATCHED",
+        "MATCHED",
+        "HOLDINGS_COVER_BOOKS",
+        "MATCHED",
+        "MATCHED",
+        "NOT_GRANTED"
+      ],
+      "errors": []
+    },
+    {
+      "scene": "attacks",
+      "at": "2026-12-02T07:21:34.533Z",
+      "status": "PASSED",
+      "probe": {
+        "at": "2026-12-02T07:21:27.966Z",
+        "healthy": true
+      },
+      "source": "v1b-attacks-recovered-1796196094533",
+      "duration": 207.448464989,
+      "logRequests": 278,
+      "codes": [
+        "TAMPERED",
+        "UNBACKED",
+        "UNBACKED",
+        "MATCHED",
+        "HOLDINGS_SHORT"
+      ],
+      "errors": []
+    },
+    {
+      "scene": "public",
+      "at": "2026-12-02T07:25:04.492Z",
+      "status": "PASSED",
+      "probe": {
+        "at": "2026-12-02T07:24:58.071Z",
+        "healthy": true
+      },
+      "source": "v1b-public-recovered-1796196304492",
+      "duration": 83.93953782899997,
+      "logRequests": 129,
+      "codes": [
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED"
+      ],
+      "errors": []
+    }
+  ],
+  "complete": true
+}

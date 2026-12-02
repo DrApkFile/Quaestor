@@ -106,5 +106,29 @@
     "timestamp": 1.950678277999992,
     "x": 413,
     "y": 550
+  },
+  {
+    "scene": "v1b-auditor-recovered-1796195939796",
+    "timestamp": 1.2667727809999996,
+    "x": 531,
+    "y": 677
+  },
+  {
+    "scene": "v1b-auditor-recovered-1796195939796",
+    "timestamp": 145.492774795,
+    "x": 960,
+    "y": 189
+  },
+  {
+    "scene": "v1b-attacks-recovered-1796196094533",
+    "timestamp": 1.2119171290000086,
+    "x": 794,
+    "y": 342
+  },
+  {
+    "scene": "v1b-public-recovered-1796196304492",
+    "timestamp": 1.2213174839999992,
+    "x": 1527,
+    "y": 486
   }
 ]

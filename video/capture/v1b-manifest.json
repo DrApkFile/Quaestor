@@ -22,7 +22,7 @@
     "replacedLoadingCapture": "v1b-landing-1"
   },
   "auditor": {
-    "status": "PENDING",
+    "status": "CAPTURED",
     "attempts": [
       {
         "attempt": 1,
@@ -40,10 +40,28 @@
         },
         "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
       }
+    ],
+    "healthyProbe": {
+      "at": "2026-12-02T07:18:58.586Z",
+      "healthy": true
+    },
+    "scenes": [
+      "v1b-auditor-recovered-1796195939796"
+    ],
+    "duration": 150.634663208,
+    "parts": [
+      {
+        "scene": "v1b-auditor-recovered-1796195939796",
+        "in": 0,
+        "out": 150.634663208,
+        "target": 24,
+        "head": 1,
+        "tail": 20
+      }
     ]
   },
   "attacks": {
-    "status": "PENDING",
+    "status": "CAPTURED",
     "attempts": [
       {
         "attempt": 1,
@@ -61,10 +79,28 @@
         },
         "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
       }
+    ],
+    "healthyProbe": {
+      "at": "2026-12-02T07:21:27.966Z",
+      "healthy": true
+    },
+    "scenes": [
+      "v1b-attacks-recovered-1796196094533"
+    ],
+    "duration": 207.448464989,
+    "parts": [
+      {
+        "scene": "v1b-attacks-recovered-1796196094533",
+        "in": 0,
+        "out": 207.448464989,
+        "target": 16,
+        "head": 1,
+        "tail": 13
+      }
     ]
   },
   "public": {
-    "status": "PENDING",
+    "status": "CAPTURED",
     "attempts": [
       {
         "attempt": 1,
@@ -81,6 +117,24 @@
           "healthy": true
         },
         "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
+      }
+    ],
+    "healthyProbe": {
+      "at": "2026-12-02T07:24:58.071Z",
+      "healthy": true
+    },
+    "scenes": [
+      "v1b-public-recovered-1796196304492"
+    ],
+    "duration": 83.93953782899997,
+    "parts": [
+      {
+        "scene": "v1b-public-recovered-1796196304492",
+        "in": 0,
+        "out": 83.93953782899997,
+        "target": 10,
+        "head": 1,
+        "tail": 7
       }
     ]
   },
