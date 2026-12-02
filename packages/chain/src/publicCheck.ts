@@ -1,9 +1,10 @@
 import type { Hex } from 'viem';
-import { fetchBlob } from './blobs.js';
+import { cacheBlobBoard, fetchBlob } from './blobs.js';
 import { readBook, type BooksConfig } from './booksReader.js';
 import { ownerKey, recordCipher, type BlobContext } from './blobReader.js';
 export async function publicCheck(context: BlobContext & { books: BooksConfig }, book: Hex) {
   const snapshot = await readBook(context.client, context.books, book);
+  context = { ...context, board: cacheBlobBoard(context.client, context.board, snapshot.block) };
   const pq = await ownerKey(context, snapshot);
   const rawPresence = async (sha3: Hex, kind: 'entry' | 'grant') => {
     const value = await fetchBlob(context.client, context.board, sha3, snapshot.block, kind);

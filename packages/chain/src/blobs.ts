@@ -13,10 +13,12 @@ export interface BlobBoardConfig {
   address: Address;
   deployBlock: bigint;
   chunkSize: bigint;
+  snapshot?: { block: bigint; read: () => Promise<BlobRow[]> };
 }
 export const blobLogSchema = z
   .object({ kind: hexSchema, sha3: hexSchema, poster: z.string().regex(/^0x[\da-fA-F]{40}$/), data: hexSchema })
   .strict();
+export type BlobRow = z.infer<typeof blobLogSchema> & { block: bigint; transactionHash: Hex };
 export async function postBlob(
   journal: Journal,
   id: string,
@@ -52,8 +54,16 @@ export async function scanBlobs(
   board: BlobBoardConfig,
   block: bigint,
   filter: { sha3?: Hex; kind?: Hex } = {},
-) {
+): Promise<BlobRow[]> {
   if (board.chunkSize <= 0n || block < board.deployBlock) throw new Error('BLOB_RANGE_INVALID');
+  if (board.snapshot?.block === block) {
+    const rows = await board.snapshot.read();
+    return rows.filter(
+      (row) =>
+        (!filter.sha3 || row.sha3.toLowerCase() === filter.sha3.toLowerCase()) &&
+        (!filter.kind || row.kind.toLowerCase() === filter.kind.toLowerCase()),
+    );
+  }
   const rows = [];
   for (let from = board.deployBlock; from <= block; from += board.chunkSize) {
     const end = from + board.chunkSize - 1n;
@@ -72,6 +82,11 @@ export async function scanBlobs(
     }
   }
   return rows;
+}
+export function cacheBlobBoard(client: PublicClient, board: BlobBoardConfig, block: bigint): BlobBoardConfig {
+  const base = { address: board.address, deployBlock: board.deployBlock, chunkSize: board.chunkSize };
+  let pending: Promise<BlobRow[]> | undefined;
+  return { ...base, snapshot: { block, read: () => (pending ??= scanBlobs(client, base, block)) } };
 }
 export type FetchBlobResult =
   | { kind: 'FOUND'; bytes: Uint8Array; sha3: Hex; block: bigint; transactionHash: Hex }

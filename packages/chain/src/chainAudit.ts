@@ -2,6 +2,7 @@ import { open, isQoreSealError } from '@qorechain/qoreseal';
 import { parseAddress } from '@qorechain/qoresign';
 import { hexToBytes, toBytes, type Hex } from 'viem';
 import { readBook } from './booksReader.js';
+import { cacheBlobBoard } from './blobs.js';
 import { discoverJSON } from './blobReader.js';
 import { grantBody } from './auditRecords.js';
 import { grantedPeriod } from './grantedPeriod.js';
@@ -9,6 +10,7 @@ import type { AuditConfig, AuditIdentity } from './auditTypes.js';
 export * from './auditTypes.js';
 export async function auditFromChain(context: AuditConfig, book: Hex, identity: AuditIdentity) {
   const snapshot = await readBook(context.client, context.books, book);
+  context = { ...context, board: cacheBlobBoard(context.client, context.board, snapshot.block) };
   const descriptors = await discoverJSON(context, 'entry', snapshot.block);
   const scoped = new Set<string>();
   const grants = await Promise.all(
