@@ -6,9 +6,13 @@ mkdirSync('video/render-scenes', { recursive: true });
 mkdirSync('video/assets/footage', { recursive: true });
 const clicks = JSON.parse(readFileSync('video/capture/clicks.json'));
 const manifest = existsSync('video/capture/v1b-manifest.json') ? JSON.parse(readFileSync('video/capture/v1b-manifest.json')) : {};
-for(const id of ['auditor','attacks','public'])if(manifest[id]?.status!=='CAPTURED')throw new Error('LIVE_SCENE_REQUIRED: '+id);
+const onlyIndex=process.argv.indexOf('--only');
+const only=onlyIndex<0?null:process.argv[onlyIndex+1];
+if(only&&!scenes.some(([id])=>id===only))throw new Error('SCENE_UNKNOWN');
+for(const id of ['auditor','attacks','public'])if((!only||id===only)&&manifest[id]?.status!=='CAPTURED')throw new Error('LIVE_SCENE_REQUIRED: '+id);
 const style = `@font-face{font-family:Inter;src:url('assets/fonts/InterTight.ttf')}*{box-sizing:border-box}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fbf6ef;color:#0d0d0c;font-family:Inter,sans-serif}.stage{width:1920px;height:1080px;position:absolute}.footage{width:1920px;height:1080px;object-fit:contain}.label{position:absolute;left:110px;top:64px;background:#dfe9d4;border:1px solid #0d0d0c;padding:12px 24px;border-radius:40px;font-size:24px}.badge{position:absolute;right:110px;top:64px;padding:12px 24px;background:#fbf6ef;border-radius:40px;font-size:22px}.retry-cut{top:120px}.pending{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;padding:220px;text-align:center}.cursor{position:absolute;left:0;top:0;width:32px;height:42px;z-index:10}.end{position:absolute;inset:0;padding:135px 150px}.end h1{font-size:68px;margin:0 0 25px}.end p{font-size:29px;max-width:1450px;line-height:1.4}.end table{font-size:29px;border-collapse:collapse;margin:25px 0}.end td,.end th{text-align:left;padding:12px 75px 12px 0}.end img{position:absolute;width:320px;right:140px;bottom:105px}.end .url{font-size:28px;color:#536944}`;
 for (const [id,start,duration,label] of scenes) {
+ if(only&&id!==only)continue;
  const source = manifest[id];
  const actual = source?.status === 'CAPTURED';
  const parts = actual ? partsFor(source,duration,id) : [];

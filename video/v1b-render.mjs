@@ -1,7 +1,7 @@
 import { partsFor, clickTime, frameSpans, sampledSpans } from './v1b-time.mjs';
 import { chromium } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync,readFileSync,writeFileSync,renameSync,existsSync } from 'node:fs';
+import { mkdirSync,readFileSync,writeFileSync,renameSync,existsSync,statSync } from 'node:fs';
 process.env.npm_config_offline ??= 'true';
 const chrome=chromium.executablePath();
 const shell=chrome.replace(/chromium-(\d+)\/chrome-linux64\/chrome$/, 'chromium_headless_shell-$1/chrome-headless-shell-linux64/chrome-headless-shell');
@@ -12,10 +12,15 @@ const onlyIndex=process.argv.indexOf('--only');
 const only=onlyIndex<0?null:process.argv[onlyIndex+1];
 const schedule=JSON.parse(readFileSync('video/capture/v1b-schedule.json'));
 const manifest=existsSync('video/capture/v1b-manifest.json')?JSON.parse(readFileSync('video/capture/v1b-manifest.json')):{};
-if(process.argv.includes('--assemble'))for(const id of ['auditor','attacks','public'])if(manifest[id]?.status!=='CAPTURED')throw new Error('LIVE_SCENE_REQUIRED: '+id);
+const concatOnly=process.argv.includes('--concat-only');
+if(process.argv.includes('--assemble')||concatOnly)for(const id of ['auditor','attacks','public']){
+ if(manifest[id]?.status!=='CAPTURED')throw new Error('LIVE_SCENE_REQUIRED: '+id);
+ const recorded=`video/capture/frames/${manifest[id].scenes[0]}/timing.json`,rendered=`video/out/${id}.mp4`;
+ if(!existsSync(rendered)||statSync(rendered).mtimeMs<statSync(recorded).mtimeMs)throw new Error('FRESH_SCENE_RENDER_REQUIRED: '+id);
+}
 mkdirSync('video/out/stills',{recursive:true});
 for(const [id,start,duration] of schedule) {
- if(process.argv.includes('--assemble')||(only&&id!==only))continue;
+ if(process.argv.includes('--assemble')||concatOnly||(only&&id!==only))continue;
  if(process.argv.includes('--end-only')&&id!=='end')continue;
  if(id==='end'){if(!process.argv.includes('--prepare')&&!existsSync('video/out/end.mp4'))throw new Error('RENDER_STATIC_END_FIRST');continue;}
  const source=manifest[id];
@@ -39,7 +44,13 @@ for(const [id,start,duration] of schedule) {
  run('ffmpeg',['-y','-ss',String(duration*.65),'-i',`video/out/${id}.mp4`,'-frames:v','1',`video/out/stills/${id}.png`]);
 }
 if(process.argv.includes('--end-only')||process.argv.includes('--prepare')||only)process.exit();
-for(const [id] of schedule){run('ffmpeg',['-y','-i',`video/out/${id}.mp4`,'-an','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-r','30','-video_track_timescale','15360','-threads','2',`video/out/${id}.normalized.tmp.mp4`]);renameSync(`video/out/${id}.normalized.tmp.mp4`,`video/out/${id}.mp4`);}
+if(!concatOnly)for(const [id] of schedule){run('ffmpeg',['-y','-i',`video/out/${id}.mp4`,'-an','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-r','30','-video_track_timescale','15360','-threads','2',`video/out/${id}.normalized.tmp.mp4`]);renameSync(`video/out/${id}.normalized.tmp.mp4`,`video/out/${id}.mp4`);}
+for(const [id,,duration] of schedule){
+ const probe=spawnSync('ffprobe',['-v','error','-show_streams','-of','json',`video/out/${id}.mp4`],{encoding:'utf8'});
+ if(probe.status!==0)throw new Error('SCENE_PROBE_FAILED: '+id);
+ const stream=JSON.parse(probe.stdout).streams.find(value=>value.codec_type==='video');
+ if(!stream||stream.codec_name!=='h264'||stream.width!==1920||stream.height!==1080||stream.r_frame_rate!=='30/1'||stream.pix_fmt!=='yuv420p'||stream.time_base!=='1/15360'||Number(stream.nb_frames)!==duration*30)throw new Error('SCENE_SETTINGS_MISMATCH: '+id);
+}
 writeFileSync('video/out/scenes.txt',schedule.map(([id])=>`file '${id}.mp4'`).join('\n'));
 run('ffmpeg',['-y','-f','concat','-safe','0','-i','video/out/scenes.txt','-c','copy','video/out/joined.tmp.mp4']);
 renameSync('video/out/joined.tmp.mp4','video/out/joined.mp4');

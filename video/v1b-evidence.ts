@@ -3,7 +3,7 @@ const root = new URL('../', import.meta.url);
 const mode = process.argv[2]?.replace('--v1b-', '');
 if (!['network', 'network-live', 'judge-path', 'video-secret-scan'].includes(mode ?? ''))
   throw new Error('V1B_MODE_REQUIRED');
-if (mode === 'video-secret-scan') {
+if (mode === 'video-secret-scan' && process.env['QUAESTOR_V1B_SEED_SCAN_CACHE'] !== '1') {
   const collected = spawnSync('pnpm', ['-C', 'packages/chain', 'exec', 'tsx', '../../video/v1b-collect-secrets.mjs'], {
     cwd: root,
     stdio: 'inherit',
