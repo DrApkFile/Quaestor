@@ -32,7 +32,7 @@ try{
     mark('RESULT_READY');
     const codes=await page.locator('[data-code]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-code')));
     if(scene==='auditor'){
-     if(codes.filter(c=>c==='HOLDINGS_COVER_BOOKS').length!==2||codes.filter(c=>c==='MATCHED').length<3||!codes.includes('NOT_GRANTED'))throw new Error('AUDITOR_VERDICTS_INCOMPLETE');
+     if(codes.filter(c=>c==='HOLDINGS_COVER_BOOKS').length!==2||codes.filter(c=>c==='MATCHED').length<3||!codes.includes('NOT_GRANTED')||codes.some(code=>['UNKNOWN','TAMPERED','UNBACKED','BLOB_UNAVAILABLE'].includes(code)))throw new Error('AUDITOR_VERDICTS_INCOMPLETE');
      await frame(page.locator('.period-result').nth(0));await hold(5000);
      await frame(page.locator('.period-result').nth(1));await hold(5000);
      await frame(page.locator('.period-result').nth(2));await hold(3000);
@@ -40,6 +40,7 @@ try{
      await frame(details);await click(details);await hold(5000);
     }else if(scene==='attacks'){
      for(const [id,code] of [['attack-tampered','TAMPERED'],['attack-context','UNBACKED'],['attack-duplicate','UNBACKED'],['attack-holdings','HOLDINGS_SHORT']])if(await page.getByTestId(id).getAttribute('data-code')!==code)throw new Error('ATTACK_VERDICTS_INCOMPLETE');
+     if(await page.getByTestId('attack-first').getAttribute('data-code')!=='MATCHED')throw new Error('FIRST_RECEIPT_NOT_MATCHED');
      if(await page.getByTestId('attack-context').getAttribute('title')!=='UNBACKED: WRONG_CONTEXT'||await page.getByTestId('attack-duplicate').getAttribute('title')!=='UNBACKED: DUPLICATE_PAYMENT')throw new Error('ATTACK_REASONS_INCOMPLETE');
      await frame(page.getByRole('heading',{name:'Changed ciphertext',exact:true}));await hold(7000);
      await frame(page.getByTestId('attack-holdings'));await hold(5000);
