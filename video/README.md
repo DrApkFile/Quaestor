@@ -1,25 +1,30 @@
 # Quaestor screen video
 
-The complete builder briefs are [V1](../docs/briefs/V1.md) and [V1b](../docs/briefs/V1b.md). The fixed schedule remains [SPEC.md](SPEC.md): 1920×1080, 30 fps, 140 seconds, no voice. See [V1b handoff](../docs/handoff/V1b.md) for observed completion and blockers; source files alone do not establish successful filming or rendering.
+Authority: [V1](../docs/briefs/V1.md), [V1b](../docs/briefs/V1b.md), and the builder's [video correction](../docs/briefs/V1b-video-fix.md). The corrected delivery keeps all nine slots: 1920×1080, 30 fps, 140 seconds, music and clicks, no voice. See [the correction handoff](../docs/handoff/V1b-video-fix.md) for observed results and verification limits. The [original handoff](../docs/handoff/V1b.md) describes the rejected pending-card cut.
 
-`v1b-compose.mjs` writes the nine editable HyperFrames sub-compositions and the full timeline. Each scene has a separate render wrapper under `render-scenes/`. The end card is static. Captured scenes use the recorded click log for eased cursor travel and 1.45× zooms, with a speed badge when retimed. The composition accepts only CAPTURED scene entries in `capture/v1b-manifest.json`; other slots display the explicit pending card. Diagnostic stills are never inputs.
+`v1b-compose.mjs` writes editable HyperFrames sub-compositions and the complete timeline. Real click logs drive eased cursor movement and 1.45× zooms. Accelerated waits have a speed badge. The end card is static. The required auditor, attack-lab and public-check recordings must be CAPTURED; final assembly also requires their rendered files to be newer than their recordings. Diagnostic stills are never inputs.
 
-Run from the repository root:
+For new read-only filming, start this in its own terminal:
 
 ```sh
-pnpm evidence --v1b-network
 pnpm evidence --v1b-network-live
-node video/v1b-resume.mjs
-pnpm evidence --v1b-judge-path
-node video/v1b-live.mjs
-node video/v1b-compose.mjs
-node video/v1b-render.mjs --prepare
 ```
 
-The network measurement runs for 15 minutes without retrying its probes. Live health uses a separate ignored report. Capture requires the new production build and a recent healthy probe. Payer activation uses the original funded profile; setup, unlock and backup remain unrecorded. Do not run `session.mjs` to resume: it creates an account and deliberately refuses an existing session.
+After verifying the intended deployment, run the recovery collector in another terminal. It requires a fresh healthy probe, observes actual live verdicts, preserves the financial recordings and writes `evidence/v1b-scene-recovery.json` through the evidence entry point:
 
-Run the HyperFrames check and busy-moment snapshot review before delivery encoding. `v1b-render.mjs --end-only` renders the static end card independently. `v1b-render.mjs --prepared --only <scene>` renders one previously prepared scene; `--assemble` normalizes and joins completed scene files. The renderer uses the cached pinned CLI without an npm network lookup. `v1b-render.mjs` encodes each scene, concatenates identical video settings, synthesizes click sounds and mixes the builder's project `assets/music.mp3` at −20 dB, with two-second and three-second fades. Set TMPDIR to disk storage when `/tmp` has insufficient space. FFmpeg outputs use temporary names until successful exit.
+```sh
+set -e
+node video/v1b-deployed.mjs
+QUAESTOR_V1B_CAPTURE=1 pnpm evidence --v1b-judge-path
+node video/v1b-compose.mjs
+```
 
-The required final artifact is `out/quaestor-screen.mp4`; scene stills are in `out/stills/`. Run `pnpm evidence --v1b-video-secret-scan` only on the finished video. It checks a frame every second against known local secrets, using three OCR workers and reusing results only for byte-identical PNG samples; this is a scoped sampled check, not a guarantee about unknown secrets or unsampled frames. Raw captures, render temporaries, private accounts, music and output files are ignored by git.
+The original nine judge attempts remain in `evidence/v1b-judge-path.json`; they are not rewritten as successful checks. This recovery command uses separate evidence. It does not require an unlocked payer or send transactions. Never run `session.mjs` to resume a payer: it creates an account. The original funded profile and journals must be preserved.
 
-The original V1 attempt remains documented in [its handoff](../docs/handoff/V1.md). Its failed diagnostic stills cannot be used as successful footage. Only the explicitly authorized first real registration recording may be joined to the new real confirmed-state capture, with a network-retry-cut badge and source-time mapping. The publication action was already complete and was not replayed; see the manifest and handoff for this limitation.
+Prepare each changed scene with `node video/v1b-render.mjs --prepare --only <scene>`. Run HyperFrames check and inspect busy-moment snapshots before rendering. Then render each with `--prepared --only <scene>`. `v1b-compose.mjs --only <scene>` can update an individual captured sub-composition during work. Keep HyperFrames jobs serial in this project. Use the installed headless shell and a disk-backed TMPDIR when necessary.
+
+`v1b-render.mjs --concat-only` validates compatible H.264 1080p/30fps scene streams and fresh required renders, concatenates them without another encode, then mixes audio. The complete renderer can also render and normalize every scene. Outputs use temporary names until successful FFmpeg exit. Music is the builder-provided project `assets/music.mp3`, looped as needed at −20 dB with 2s/3s fades; clicks are synthesized at real logged times. Music is never committed.
+
+The required final artifact is `out/quaestor-screen.mp4`; `out/quaestor-screen-fixed.mp4` is a fresh-name hard link to the same corrected bytes. Decode final stills with `node video/v1b-final-stills.mjs`; verify settings with `node video/v1b-final-info.mjs`. Run `pnpm evidence --v1b-video-secret-scan` on the finished file. It samples every second against known local secrets using three OCR workers. A prior result is reused only for a byte-identical PNG with the same known-secret fingerprint; fresh secret collection still runs. Unknown values, OCR misses and unsampled frames remain outside its guarantee.
+
+Raw captures, private accounts, OCR caches, render temporaries, music, prepared footage and generated outputs are ignored. Only the builder-authorized original registration stages may be joined to the new confirmed-state capture; the already-completed publication was not replayed. See the handoff for that limitation.
