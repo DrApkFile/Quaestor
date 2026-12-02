@@ -1,4 +1,4 @@
-import { partsFor, clickTime, frameSpans } from './v1b-time.mjs';
+import { partsFor, clickTime, frameSpans, sampledSpans } from './v1b-time.mjs';
 import { chromium } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync,readFileSync,writeFileSync,renameSync,existsSync } from 'node:fs';
@@ -25,7 +25,7 @@ for(const [id,start,duration] of schedule) {
    const scene=part.scene;
    const folder=`video/capture/frames/${scene}`;
    const timing=JSON.parse(readFileSync(folder+'/timing.json'));
-   for(const frame of frameSpans(timing,part))files.push(`file '${process.cwd()}/${folder}/${frame.file}'\nduration ${frame.duration}`);
+   for(const frame of sampledSpans(frameSpans(timing,part)))files.push(`file '${process.cwd()}/${folder}/${frame.file}'\nduration ${frame.duration}`);
   }
   files.push(files.at(-1).split('\n')[0]);
   const list=`video/out/${id}-frames.txt`;writeFileSync(list,files.join('\n'));

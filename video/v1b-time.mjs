@@ -34,3 +34,17 @@ export function frameSpans(timing, part) {
   }
   return values;
 }
+export function sampledSpans(spans, fps=30) {
+  const total=spans.reduce((sum,span)=>sum+span.duration,0);
+  const count=Math.round(total*fps);
+  if(spans.length<=count)return spans;
+  const result=[];let index=0,end=spans[0].duration;
+  for(let frame=0;frame<count;frame++){
+    const time=frame*total/count;
+    while(index<spans.length-1&&end<=time){index++;end+=spans[index].duration;}
+    const current=spans[index],last=result.at(-1);
+    if(last?.file===current.file)last.duration+=total/count;
+    else result.push({file:current.file,duration:total/count});
+  }
+  return result;
+}
