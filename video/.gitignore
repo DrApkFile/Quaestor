@@ -11,3 +11,5 @@ snapshots/
 .scaffold/
 
 assets/footage/
+
+capture/frames

@@ -1,0 +1,135 @@
+{
+  "command": "pnpm evidence --v1b-judge-path",
+  "origin": "https://use-quaestor.vercel.app",
+  "deployment": {
+    "origin": "https://use-quaestor.vercel.app",
+    "entry": "/assets/index-0hIrcRt1.js",
+    "markerPath": "/assets/App-BpaOcDe4.js",
+    "marker": true,
+    "at": "2026-12-01T19:55:35.935Z"
+  },
+  "interruptedAttempts": [
+    {
+      "run": 1,
+      "scene": "attacks",
+      "at": "2026-12-01T20:01:52.545Z",
+      "status": "INTERRUPTED",
+      "error": "Error: page.waitForFunction: Target page, context or browser has been closed",
+      "reason": "Collector repair; rerun required"
+    }
+  ],
+  "results": [
+    {
+      "run": 1,
+      "scene": "auditor",
+      "at": "2026-12-01T19:56:49.299Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded."
+    },
+    {
+      "run": 1,
+      "scene": "public",
+      "at": "2026-12-01T20:03:56.386Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [],
+      "codes": []
+    },
+    {
+      "run": 2,
+      "scene": "auditor",
+      "at": "2026-12-01T20:09:00.177Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [
+        {
+          "status": 200,
+          "error": "RESPONSE_UNREADABLE"
+        }
+      ],
+      "codes": []
+    },
+    {
+      "run": 2,
+      "scene": "attacks",
+      "at": "2026-12-01T20:14:04.873Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [
+        {
+          "status": 200,
+          "method": "eth_getLogs",
+          "error": {
+            "code": -32000,
+            "message": "failed to fetch header by number (latest): failed to get rpc block from comet block: failed to get receipts from comet block: tx not found: hash=0x778319137fe2fc1721c0ded02604fb5c986d1911c42fa0609011f872e74a80d1, error=tx not found, hash: 0x778319137fe2fc1721c0ded02604fb5c986d1911c42fa0609011f872e74a80d1"
+          }
+        }
+      ],
+      "codes": []
+    },
+    {
+      "run": 2,
+      "scene": "public",
+      "at": "2026-12-01T20:19:06.778Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [],
+      "codes": []
+    },
+    {
+      "run": 3,
+      "scene": "auditor",
+      "at": "2026-12-01T20:24:09.058Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [
+        {
+          "status": 200,
+          "method": "eth_getLogs",
+          "error": {
+            "code": -32000,
+            "message": "failed to fetch header by number (latest): failed to get rpc block from comet block: failed to get receipts from comet block: tx not found: hash=0xda4420592486fc3536334e95686a0b8e364e2fedab790b15299e4ed1bf614a46, error=tx not found, hash: 0xda4420592486fc3536334e95686a0b8e364e2fedab790b15299e4ed1bf614a46"
+          }
+        }
+      ],
+      "codes": []
+    },
+    {
+      "run": 3,
+      "scene": "attacks",
+      "at": "2026-12-01T20:29:11.968Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [
+        {
+          "status": 200,
+          "method": "eth_getLogs",
+          "error": {
+            "code": -32000,
+            "message": "failed to fetch header by number (latest): failed to get rpc block from comet block: failed to get receipts from comet block: tx not found: hash=0x22dad8b856850b93a658a8e1d35e1f46002d8fcc543a266f80a86208c39bdc4b, error=tx not found, hash: 0x22dad8b856850b93a658a8e1d35e1f46002d8fcc543a266f80a86208c39bdc4b"
+          }
+        }
+      ],
+      "codes": []
+    },
+    {
+      "run": 3,
+      "scene": "public",
+      "at": "2026-12-01T20:34:13.741Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [],
+      "codes": []
+    },
+    {
+      "run": 1,
+      "scene": "attacks",
+      "at": "2026-12-02T01:38:52.323Z",
+      "status": "FAILED",
+      "error": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+      "networkErrors": [],
+      "codes": []
+    }
+  ],
+  "complete": true
+}

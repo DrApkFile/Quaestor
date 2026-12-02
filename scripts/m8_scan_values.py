@@ -1,5 +1,6 @@
 import base64
 import json
+import os
 import re
 
 def local_secrets(root):
@@ -18,9 +19,11 @@ def local_secrets(root):
         elif isinstance(value, list):
             for item in value:
                 collect(item)
-    for path in (root / '.accounts').rglob('*.json'):
-        if 'm8-ocr' in path.parts or 'tmp' in path.parts:
-            continue
+    paths = []
+    for folder, directories, files in os.walk(root / '.accounts'):
+        directories[:] = [name for name in directories if name not in {'m8-ocr', 'tmp'}]
+        paths.extend(root / folder / name for name in files if name.endswith('.json'))
+    for path in paths:
         try:
             value = json.loads(path.read_text())
             if path.name == 'scan-secrets.json':

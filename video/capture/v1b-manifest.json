@@ -1,0 +1,193 @@
+{
+  "landing": {
+    "status": "CAPTURED",
+    "healthyProbe": {
+      "at": "2026-12-02T02:11:39.234Z",
+      "healthy": true,
+      "basis": "completed probe before first live frame"
+    },
+    "scenes": [
+      "v1b-landing-ready"
+    ],
+    "duration": 10,
+    "rawDuration": 10.954584973000001,
+    "parts": [
+      {
+        "scene": "v1b-landing-ready",
+        "in": 0,
+        "out": 10,
+        "target": 10
+      }
+    ],
+    "replacedLoadingCapture": "v1b-landing-1"
+  },
+  "auditor": {
+    "status": "PENDING",
+    "attempts": [
+      {
+        "attempt": 1,
+        "healthyProbe": {
+          "at": "2026-12-01T20:07:09.991Z",
+          "healthy": true
+        },
+        "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
+      },
+      {
+        "attempt": 2,
+        "healthyProbe": {
+          "at": "2026-12-01T20:13:10.094Z",
+          "healthy": true
+        },
+        "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
+      }
+    ]
+  },
+  "attacks": {
+    "status": "PENDING",
+    "attempts": [
+      {
+        "attempt": 1,
+        "healthyProbe": {
+          "at": "2026-12-01T20:19:20.710Z",
+          "healthy": true
+        },
+        "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
+      },
+      {
+        "attempt": 2,
+        "healthyProbe": {
+          "at": "2026-12-01T20:25:20.083Z",
+          "healthy": true
+        },
+        "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
+      }
+    ]
+  },
+  "public": {
+    "status": "PENDING",
+    "attempts": [
+      {
+        "attempt": 1,
+        "healthyProbe": {
+          "at": "2026-12-01T20:31:19.984Z",
+          "healthy": true
+        },
+        "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
+      },
+      {
+        "attempt": 2,
+        "healthyProbe": {
+          "at": "2026-12-01T20:37:20.194Z",
+          "healthy": true
+        },
+        "error": "TimeoutError: page.waitForFunction: Timeout 360000ms exceeded."
+      }
+    ]
+  },
+  "business": {
+    "status": "CAPTURED",
+    "attempts": [],
+    "healthyProbe": {
+      "at": "2026-12-02T02:12:39.240Z",
+      "healthy": true
+    },
+    "scenes": [
+      "v1b-business-layout-ready-1"
+    ],
+    "duration": 12.475283930999998
+  },
+  "activation": {
+    "status": "CAPTURED",
+    "scope": "CONFIRMED_CHAIN_STATE",
+    "publicationCapture": false,
+    "scenes": [
+      "activation",
+      "v1b-activation-confirmed"
+    ],
+    "duration": 69.54776883,
+    "healthyProbe": {
+      "at": "2026-12-02T02:09:19.221Z",
+      "healthy": true
+    },
+    "requiresOriginalRegistrationJoin": true,
+    "joined": true,
+    "retryCut": 6,
+    "parts": [
+      {
+        "scene": "activation",
+        "in": 1.4441233750000002,
+        "out": 60,
+        "target": 6,
+        "head": 1,
+        "tail": 2
+      },
+      {
+        "scene": "v1b-activation-confirmed",
+        "in": 0.7804366830000005,
+        "out": 11.772328888,
+        "target": 12,
+        "head": 1,
+        "tail": 6
+      }
+    ],
+    "joinIncludesPublication": false,
+    "originalRegistrationSource": "Builder-authorized real V1 first two stages; no diagnostic stills."
+  },
+  "deposit": {
+    "status": "CAPTURED",
+    "attempts": [],
+    "healthyProbe": {
+      "at": "2026-12-02T02:14:49.235Z",
+      "healthy": true
+    },
+    "scenes": [
+      "v1b-deposit-live-1"
+    ],
+    "duration": 118.48179748599999
+  },
+  "payment": {
+    "status": "CAPTURED",
+    "attempts": [],
+    "healthyProbe": {
+      "at": "2026-12-02T02:20:59.224Z",
+      "healthy": true
+    },
+    "scenes": [
+      "v1b-payment-live-1",
+      "v1b-receive-live-1"
+    ],
+    "duration": 389.63048736200005,
+    "joined": true,
+    "contextCut": 7,
+    "parts": [
+      {
+        "scene": "v1b-payment-live-1",
+        "in": 0,
+        "out": 246.194806405,
+        "target": 7,
+        "head": 1,
+        "tail": 4
+      },
+      {
+        "scene": "v1b-receive-live-1",
+        "in": 0,
+        "out": 143.43568095700002,
+        "target": 7,
+        "head": 1,
+        "tail": 4
+      }
+    ]
+  },
+  "receive": {
+    "status": "CAPTURED",
+    "attempts": [],
+    "healthyProbe": {
+      "at": "2026-12-02T02:29:19.226Z",
+      "healthy": true
+    },
+    "scenes": [
+      "v1b-receive-live-1"
+    ],
+    "duration": 143.43568095700002
+  }
+}

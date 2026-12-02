@@ -1,0 +1,17 @@
+import { chromium } from '@playwright/test';
+import { readFileSync,writeFileSync } from 'node:fs';
+import { record } from './capture.mjs';
+import { healthyProbe } from './v1b-health.mjs';
+const browser=await chromium.connectOverCDP('http://localhost:9322');
+const context=await browser.newContext({viewport:{width:1920,height:1080}}),page=await context.newPage();
+await page.goto('https://use-quaestor.vercel.app');
+await page.getByRole('heading',{name:'Quaestor.',exact:true}).waitFor({timeout:180000});
+await page.evaluate(()=>document.fonts.ready);
+const probe=await healthyProbe();if(!probe)throw new Error('NO_HEALTHY_PROBE');
+const scene='v1b-landing-ready';
+await record(page,scene,async({hold})=>{await hold(10500);});
+const timing=JSON.parse(readFileSync(`video/capture/frames/${scene}/timing.json`));
+const manifest=JSON.parse(readFileSync('video/capture/v1b-manifest.json'));
+manifest.landing={status:'CAPTURED',healthyProbe:probe,scenes:[scene],duration:10,rawDuration:timing.duration,parts:[{scene,in:0,out:10,target:10}]};
+writeFileSync('video/capture/v1b-manifest.json',JSON.stringify(manifest,null,2)+'\n');
+await context.close();console.log('LANDING_READY_CAPTURED');process.exit();

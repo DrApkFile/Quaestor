@@ -1,0 +1,25 @@
+import { chromium } from '@playwright/test';
+import { readFileSync,writeFileSync } from 'node:fs';
+import { record } from './capture.mjs';
+import { healthyProbe } from './v1b-health.mjs';
+const browser=await chromium.connectOverCDP('http://localhost:9322');
+const page=browser.contexts()[0].pages()[0];
+const snapshot=await page.evaluate(()=>window.quaestorM6.snapshot());
+if(snapshot.address!=='qor1gumuhsxa3r3t9f6e5pxc4dz5nqujtrfpaq0w4f')throw new Error('PAYER_ADDRESS_MISMATCH');
+writeFileSync('.accounts/v1b-payer-before.json',JSON.stringify(snapshot));
+const ready=page.getByRole('heading',{name:'Ready for private payments',exact:true});
+await ready.waitFor();await ready.evaluate(element=>element.scrollIntoView({block:'start'}));
+const probe=await healthyProbe();if(!probe)throw new Error('NO_HEALTHY_PROBE');
+const scene='v1b-activation-confirmed';
+await record(page,scene,async({click,hold,mark})=>{
+ mark('CARD_CONFIRMATION');mark('READY');await hold(1500);
+ await click(page.locator('.grid section').filter({has:ready}).locator('summary').filter({hasText:/^Details$/}));
+ await hold(4000);
+ await click(page.locator('summary').filter({hasText:/^Transaction details$/}));
+ await hold(4500);
+});
+const timing=JSON.parse(readFileSync(`video/capture/frames/${scene}/timing.json`));
+const manifest=JSON.parse(readFileSync('video/capture/v1b-manifest.json'));
+manifest.activation={status:'CAPTURED',scope:'CONFIRMED_CHAIN_STATE',publicationCapture:false,scenes:[scene],duration:timing.duration,healthyProbe:probe,requiresOriginalRegistrationJoin:true};
+writeFileSync('video/capture/v1b-manifest.json',JSON.stringify(manifest,null,2)+'\n');
+console.log('ACTIVATION_CONFIRMED_FROM_CHAIN_NO_REPUBLICATION');process.exit();

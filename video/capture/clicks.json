@@ -16,5 +16,95 @@
     "timestamp": 402.719620781,
     "x": 999,
     "y": 404
+  },
+  {
+    "scene": "v1b-auditor-1",
+    "timestamp": 1.1418718529999987,
+    "x": 531,
+    "y": 677
+  },
+  {
+    "scene": "v1b-auditor-2",
+    "timestamp": 0.7022484859999968,
+    "x": 531,
+    "y": 677
+  },
+  {
+    "scene": "v1b-attacks-1",
+    "timestamp": 0.28017123199999333,
+    "x": 794,
+    "y": 342
+  },
+  {
+    "scene": "v1b-attacks-2",
+    "timestamp": 0.9749335189999547,
+    "x": 794,
+    "y": 342
+  },
+  {
+    "scene": "v1b-public-1",
+    "timestamp": 1.0282969459998421,
+    "x": 1527,
+    "y": 486
+  },
+  {
+    "scene": "v1b-public-2",
+    "timestamp": 0.9976778090000152,
+    "x": 1527,
+    "y": 486
+  },
+  {
+    "scene": "v1b-business-recorder-fixed-1",
+    "timestamp": 6.26862916099999,
+    "x": 903,
+    "y": 120
+  },
+  {
+    "scene": "v1b-activation-confirmed",
+    "timestamp": 2.9149530659999994,
+    "x": 1293,
+    "y": 495
+  },
+  {
+    "scene": "v1b-activation-confirmed",
+    "timestamp": 7.0495774860000004,
+    "x": 960,
+    "y": 806
+  },
+  {
+    "scene": "v1b-business-layout-ready-1",
+    "timestamp": 6.068470967000001,
+    "x": 903,
+    "y": 120
+  },
+  {
+    "scene": "v1b-deposit-live-1",
+    "timestamp": 2.772085765,
+    "x": 408,
+    "y": 540
+  },
+  {
+    "scene": "v1b-deposit-live-1",
+    "timestamp": 18.660554758,
+    "x": 827,
+    "y": 600
+  },
+  {
+    "scene": "v1b-payment-live-1",
+    "timestamp": 2.6182989009999984,
+    "x": 400,
+    "y": 823
+  },
+  {
+    "scene": "v1b-payment-live-1",
+    "timestamp": 172.200422439,
+    "x": 827,
+    "y": 600
+  },
+  {
+    "scene": "v1b-receive-live-1",
+    "timestamp": 1.950678277999992,
+    "x": 413,
+    "y": 550
   }
 ]

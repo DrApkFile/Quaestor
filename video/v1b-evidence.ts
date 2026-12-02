@@ -3,6 +3,13 @@ const root = new URL('../', import.meta.url);
 const mode = process.argv[2]?.replace('--v1b-', '');
 if (!['network', 'network-live', 'judge-path', 'video-secret-scan'].includes(mode ?? ''))
   throw new Error('V1B_MODE_REQUIRED');
+if (mode === 'video-secret-scan') {
+  const collected = spawnSync('pnpm', ['-C', 'packages/chain', 'exec', 'tsx', '../../video/v1b-collect-secrets.mjs'], {
+    cwd: root,
+    stdio: 'inherit',
+  });
+  if (collected.status !== 0) throw new Error('V1B_SECRET_COLLECTION_FAILED');
+}
 const command =
   mode === 'network' || mode === 'network-live'
     ? ['node', 'scripts/v1b-network.mjs', ...(mode === 'network-live' ? ['--live'] : [])]
