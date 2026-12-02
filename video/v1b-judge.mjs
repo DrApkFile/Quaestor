@@ -1,5 +1,9 @@
 import { chromium } from '@playwright/test';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+if(process.env.QUAESTOR_V1B_CAPTURE==='1'){
+ await import('./v1b-recover-scenes.mjs');
+ process.exit();
+}
 const root = new URL('../', import.meta.url);
 const origin = 'https://use-quaestor.vercel.app';
 const demo = JSON.parse(readFileSync(new URL('apps/web/public/m7-demo.json', root)));

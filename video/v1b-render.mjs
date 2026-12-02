@@ -12,6 +12,7 @@ const onlyIndex=process.argv.indexOf('--only');
 const only=onlyIndex<0?null:process.argv[onlyIndex+1];
 const schedule=JSON.parse(readFileSync('video/capture/v1b-schedule.json'));
 const manifest=existsSync('video/capture/v1b-manifest.json')?JSON.parse(readFileSync('video/capture/v1b-manifest.json')):{};
+if(process.argv.includes('--assemble'))for(const id of ['auditor','attacks','public'])if(manifest[id]?.status!=='CAPTURED')throw new Error('LIVE_SCENE_REQUIRED: '+id);
 mkdirSync('video/out/stills',{recursive:true});
 for(const [id,start,duration] of schedule) {
  if(process.argv.includes('--assemble')||(only&&id!==only))continue;
